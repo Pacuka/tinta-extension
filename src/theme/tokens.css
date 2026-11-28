@@ -1,0 +1,84 @@
+/* Tinta-témák színei (forrás: folio/lib/theme/colors/tinta_palettes.dart).
+   A <html> kapja: data-tinta-theme = sima | kobalt | uveg, data-tinta-mode = light | dark.
+   A "sima" a KRÉTA-t nem színezi át, de a Tinta saját elemei (címke, panel) Kobalt színűek. */
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"],
+:root[data-tinta-theme="sima"][data-tinta-mode="light"] {
+  --tinta-accent: #2440C8;
+  --tinta-on-accent: #FFFFFF;
+  --tinta-bg: #F6F7F9;
+  --tinta-surface: #FFFFFF;
+  --tinta-container: #DCE2FF;
+  --tinta-text: #15171C;
+  --tinta-muted: #5B6170;
+  --tinta-border: #E2E5EC;
+  --tinta-chip-bg: #EEF1F8;
+  --tinta-up: #1D6B37;
+  --tinta-up-bg: #E3F4E8;
+  --tinta-down: #A8231B;
+  --tinta-down-bg: #FBE7E5;
+  --tinta-scroll-thumb: #7C8394;
+  --tinta-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 2px 8px rgba(16, 24, 40, .05);
+}
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="dark"],
+:root[data-tinta-theme="sima"][data-tinta-mode="dark"] {
+  --tinta-accent: #9DB0FF;
+  --tinta-on-accent: #0D1A66;
+  --tinta-bg: #101218;
+  --tinta-surface: #1B1E27;
+  --tinta-container: #25306A;
+  --tinta-text: #ECEEF4;
+  --tinta-muted: #A3A9B8;
+  --tinta-border: #2A2F3B;
+  --tinta-chip-bg: #252935;
+  --tinta-up: #7FD69A;
+  --tinta-up-bg: #1C3325;
+  --tinta-down: #FF9C93;
+  --tinta-down-bg: #3D201E;
+  --tinta-scroll-thumb: #6B7387;
+  --tinta-shadow: 0 0 0 1px rgba(255, 255, 255, .05);
+}
+
+/* Üveg: áttetsző kártyák, homályosítással. */
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] {
+  --tinta-accent: #2440C8;
+  --tinta-on-accent: #FFFFFF;
+  --tinta-bg: #EEF1F8;
+  --tinta-surface: rgba(255, 255, 255, 0.72);
+  --tinta-container: #DCE2FF;
+  --tinta-text: #15171C;
+  --tinta-muted: #555B6A;
+  --tinta-border: rgba(255, 255, 255, 0.9);
+  --tinta-chip-bg: rgba(36, 64, 200, 0.08);
+  --tinta-up: #1D6B37;
+  --tinta-up-bg: #E3F4E8;
+  --tinta-down: #A8231B;
+  --tinta-down-bg: #FBE7E5;
+  --tinta-blur: blur(18px) saturate(1.6);
+  --tinta-page-bg: radial-gradient(1200px 600px at 10% -10%, #D6DEFF 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #E4D9FF 0%, transparent 55%), #EEF1F8;
+  --tinta-scroll-thumb: #7A8193;
+  --tinta-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(36, 64, 200, .06);
+}
+
+:root[data-tinta-theme="uveg"][data-tinta-mode="dark"] {
+  --tinta-accent: #9DB0FF;
+  --tinta-on-accent: #0D1A66;
+  --tinta-bg: #0D0F15;
+  --tinta-surface: rgba(26, 29, 38, 0.72);
+  --tinta-container: #25306A;
+  --tinta-text: #ECEEF4;
+  --tinta-muted: #A3A9B8;
+  --tinta-border: rgba(255, 255, 255, 0.08);
+  --tinta-chip-bg: rgba(157, 176, 255, 0.12);
+  --tinta-up: #7FD69A;
+  --tinta-up-bg: #1C3325;
+  --tinta-down: #FF9C93;
+  --tinta-down-bg: #3D201E;
+  --tinta-blur: blur(18px) saturate(1.4);
+  --tinta-page-bg: radial-gradient(1200px 600px at 10% -10%, #1B2353 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #2A1C4A 0%, transparent 55%), #0D0F15;
+  --tinta-scroll-thumb: #6B7387;
+  --tinta-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+}

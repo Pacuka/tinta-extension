@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "tinta@tintaapp.hu": {
+      "updates": [
+        {
+          "version": "0.9.2",
+          "update_link": "https://github.com/Pacuka/tinta-extension/releases/download/v0.9.2/tinta-0.9.2.xpi"
+        }
+      ]
+    }
+  }
+}

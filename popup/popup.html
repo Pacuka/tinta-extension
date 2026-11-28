@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu" data-tinta-theme="kobalt" data-tinta-mode="light">
+<head>
+  <meta charset="utf-8">
+  <title>Tinta</title>
+  <link rel="stylesheet" href="../src/theme/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/tinta-48.png" alt="" width="28" height="28">
+    <h1>Tinta</h1>
+  </header>
+
+  <section aria-labelledby="t-ui">
+    <h2 id="t-ui">Felület</h2>
+    <div class="segmented" role="radiogroup" aria-labelledby="t-ui">
+      <label><input type="radio" name="ui" value="tinta"><span>Tinta-felület</span></label>
+      <label><input type="radio" name="ui" value="kreta"><span>Eredeti KRÉTA</span></label>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-theme">
+    <h2 id="t-theme">Téma a KRÉTA-n</h2>
+    <div class="themes" role="radiogroup" aria-labelledby="t-theme">
+      <label class="theme"><input type="radio" name="theme" value="kobalt"><span class="swatch kobalt"></span><span>Kobalt</span></label>
+      <label class="theme"><input type="radio" name="theme" value="uveg"><span class="swatch uveg"></span><span>Üveg</span></label>
+      <label class="theme"><input type="radio" name="theme" value="sima"><span class="swatch sima"></span><span>Sima</span></label>
+      <label class="theme"><input type="radio" name="theme" value="off"><span class="swatch off"></span><span>Kikapcsolva</span></label>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-mode">
+    <h2 id="t-mode">Megjelenés</h2>
+    <div class="segmented" role="radiogroup" aria-labelledby="t-mode">
+      <label><input type="radio" name="mode" value="auto"><span>Automatikus</span></label>
+      <label><input type="radio" name="mode" value="light"><span>Világos</span></label>
+      <label><input type="radio" name="mode" value="dark"><span>Sötét</span></label>
+    </div>
+    <p class="note">Az eredeti KRÉTA-oldalak sötétben egyelőre világosak maradnak, a Tinta-felület viszont sötét lesz.</p>
+  </section>
+
+  <p class="hint">A KRÉTA minden oldala Tinta-kinézettel; jegyhatás, célátlag-tervező, órarend és üzenetek. Ha valami nem jó, itt visszaválthatsz az eredeti KRÉTA-ra.</p>
+  <footer>A Tinta bővítménye · nincs saját szerver, nincs analitika</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

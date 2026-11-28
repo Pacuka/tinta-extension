@@ -1,0 +1,225 @@
+{
+  "manifest_version": 3,
+  "name": "Tinta",
+  "version": "0.9.2",
+  "description": "A KRÉTA weboldala Tinta-felülettel: jegyhatás, célátlag-tervező, órarend, üzenetek. Nincs saját szerver, nincs analitika.",
+  "icons": {
+    "16": "icons/tinta-16.png",
+    "32": "icons/tinta-32.png",
+    "48": "icons/tinta-48.png",
+    "128": "icons/tinta-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.e-kreta.hu/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.e-kreta.hu/*"
+      ],
+      "js": [
+        "src/theme/apply.js"
+      ],
+      "css": [
+        "src/theme/tokens.css",
+        "src/theme/kreta.css",
+        "src/shell/shell.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/Intezmeny/Faliujsag*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/impact.js",
+        "src/core/fetch.js",
+        "src/core/web-parse.js",
+        "src/shell/shell.js",
+        "src/pages/home.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/TanuloErtekeles/Osztalyzatok*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/impact.js",
+        "src/core/goal.js",
+        "src/core/fetch.js",
+        "src/ui/goal-panel.js",
+        "src/page/grades.js",
+        "src/shell/shell.js",
+        "src/pages/grades-page.js"
+      ],
+      "css": [
+        "src/page/grades.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/Orarend/InformaciokOrarend*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/fetch.js",
+        "src/core/web-parse.js",
+        "src/shell/shell.js",
+        "src/pages/timetable.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/Hianyzas/Hianyzasok*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/fetch.js",
+        "src/core/web-parse.js",
+        "src/shell/shell.js",
+        "src/pages/absences.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/Tanulo/TanuloHaziFeladat*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/fetch.js",
+        "src/core/web-parse.js",
+        "src/shell/shell.js",
+        "src/pages/homework.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://eugyintezes.e-kreta.hu/*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/fetch.js",
+        "src/core/web-parse.js",
+        "src/shell/shell.js",
+        "src/pages/messages.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/TanuloErtekeles/InformaciokFeljegyzesek*",
+        "https://*.e-kreta.hu/Orarend/InformaciokTanorak*",
+        "https://*.e-kreta.hu/Tanulo/TanuloBejelentettSzamonkeresek*",
+        "https://*.e-kreta.hu/Hianyzas/InformaciokIgazolasok*",
+        "https://*.e-kreta.hu/Feljegyzes/TanuloKozossegiSzolgalatai*",
+        "https://*.e-kreta.hu/NEPModul/TanuloNEP*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/core/parse.js",
+        "src/core/fetch.js",
+        "src/core/web-parse.js",
+        "src/shell/shell.js",
+        "src/pages/lists.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.e-kreta.hu/*"
+      ],
+      "exclude_matches": [
+        "https://idp.e-kreta.hu/*",
+        "https://eugyintezes.e-kreta.hu/*",
+        "https://intezmenykereso.e-kreta.hu/*",
+        "https://dkttanulo.e-kreta.hu/*"
+      ],
+      "js": [
+        "src/core/ns.js",
+        "src/core/settings.js",
+        "src/ui/dom.js",
+        "src/shell/util.js",
+        "src/shell/shell.js",
+        "src/pages/frame.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://eugyintezes.e-kreta.hu/*"
+      ],
+      "js": [
+        "src/pages/brand.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tinta@tintaapp.hu",
+      "update_url": "https://raw.githubusercontent.com/Pacuka/tinta-extension/main/updates.json",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Tinta",
+    "default_icon": {
+      "16": "icons/tinta-16.png",
+      "32": "icons/tinta-32.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.ttf",
+        "icons/*.png"
+      ],
+      "matches": [
+        "https://*.e-kreta.hu/*"
+      ]
+    }
+  ]
+}

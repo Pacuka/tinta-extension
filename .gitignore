@@ -1,0 +1,6 @@
+kreta-mentes/
+*.zip
+dist/
+node_modules/
+.superpowers/
+docs/

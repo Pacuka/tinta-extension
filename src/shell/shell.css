@@ -1,0 +1,1037 @@
+/* Tinta-felület: keret + közös elemek. A színek a tokens.css-ből jönnek. */
+
+/* Az eredeti oldal elrejtése (de a KRÉTA felugró ablakai látszanak, pl. a kiléptetés-figyelmeztetés). */
+html[data-tinta-shell="on"] body > *:not(#tinta-app):not(.k-window):not(.k-overlay):not(.k-animation-container):not(.modal):not(.modal-backdrop):not(.tinta-goal-panel):not(#tinta-back):not(script):not(style) {
+  display: none !important;
+}
+html[data-tinta-shell="on"] body {
+  margin: 0 !important; padding: 0 !important; overflow-x: hidden;
+  background: var(--tinta-bg) !important;
+}
+html[data-tinta-shell="on"][data-tinta-theme="uveg"] body {
+  background: var(--tinta-page-bg) !important; background-attachment: fixed !important;
+}
+html[data-tinta-shell="on"] .k-window { z-index: 2147483100 !important; }
+
+/* Betöltőképernyő, amíg a Tinta-felület összeáll (az eredeti oldal nem villan fel). */
+html[data-tinta-pending] body > *:not(#tinta-app) { visibility: hidden !important; }
+html[data-tinta-pending] { background: var(--tinta-bg, #F6F7F9) !important; }
+html[data-tinta-pending]::before {
+  content: 'Tinta'; position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center;
+  padding-top: 64px; background: var(--tinta-bg, #F6F7F9); color: var(--tinta-muted, #5B6170);
+  font: 600 18px/1 'Outfit', system-ui, sans-serif; letter-spacing: .02em;
+}
+html[data-tinta-pending]::after {
+  content: ''; position: fixed; left: 50%; top: 50%; z-index: 2147483601; width: 34px; height: 34px;
+  margin: -40px 0 0 -17px; border-radius: 50%; box-sizing: border-box;
+  border: 3px solid var(--tinta-container, #DCE2FF); border-top-color: var(--tinta-accent, #2440C8);
+  animation: tinta-spin .8s linear infinite;
+}
+@keyframes tinta-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html[data-tinta-pending]::after { animation-duration: 2.4s; } }
+
+/* Jegyszínek (a Tinta appból); világosban sötétebb szöveg az olvashatóságért. */
+:root[data-tinta-theme] {
+  --g5: #22CCAD; --g4: #92EA3B; --g3: #F9CF00; --g2: #FFA046; --g1: #FF54A1;
+  --g5-t: #0B7A66; --g4-t: #3F7A0C; --g3-t: #8A6D00; --g2-t: #A8530D; --g1-t: #B3175C;
+}
+:root[data-tinta-theme][data-tinta-mode="dark"] {
+  --g5-t: #22CCAD; --g4-t: #92EA3B; --g3-t: #F9CF00; --g2-t: #FFA046; --g1-t: #FF54A1;
+}
+
+#tinta-app, #tinta-app * { box-sizing: border-box; }
+#tinta-app {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh;
+  font: 400 15px/1.45 'Outfit', system-ui, sans-serif; color: var(--tinta-text);
+  -webkit-font-smoothing: antialiased; text-align: left;
+}
+.tinta-app a, .tinta-app a:hover, .tinta-app a:focus { color: inherit; text-decoration: none; }
+.tinta-app :where(button) { font: inherit; color: inherit; }
+/* A KRÉTA saját stílusai (bootstrap, címsorok, listák) ne menjenek rá a Tinta elemeire. */
+.tinta-app :where(h1, h2, h3, h4, h5, p, ul, li, header, nav, main, section, article, summary, details) {
+  margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; text-transform: none;
+  font-family: inherit; letter-spacing: inherit; color: inherit; float: none; width: auto; height: auto; min-height: 0;
+}
+.tinta-app :where(h1, h2, h3, h4) { line-height: 1.25; font-weight: 600; }
+
+/* Bal oldali menü */
+.tinta-side {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px;
+  padding: 20px 14px; border-right: 1px solid var(--tinta-border); background: var(--tinta-surface);
+}
+:root[data-tinta-theme="uveg"] .tinta-side { -webkit-backdrop-filter: var(--tinta-blur); backdrop-filter: var(--tinta-blur); }
+.tinta-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 16px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.tinta-brand img { width: 32px; height: 32px; border-radius: 9px; }
+.tinta-nav, .tinta-more-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.tinta-nav-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0;
+  border-radius: 999px; background: transparent; cursor: pointer; font-weight: 500; color: var(--tinta-muted) !important;
+  text-align: left; list-style: none;
+}
+.tinta-nav-item::-webkit-details-marker { display: none; }
+.tinta-nav-item:hover { background: var(--tinta-chip-bg); color: var(--tinta-text) !important; }
+.tinta-nav-item.is-active { background: var(--tinta-container); color: var(--tinta-accent) !important; font-weight: 600; }
+.tinta-nav-item:focus-visible, .tinta-card-btn:focus-visible, .tinta-back:focus-visible, .tinta-pill:focus-visible {
+  outline: 2px solid var(--tinta-accent); outline-offset: 2px;
+}
+.tinta-more-list { padding: 4px 0 6px 44px; }
+.tinta-more-list a { display: block; padding: 6px 8px; border-radius: 8px; font-size: 14px; color: var(--tinta-muted) !important; }
+.tinta-more-list a:hover { background: var(--tinta-chip-bg); color: var(--tinta-text) !important; }
+.tinta-side-foot { margin-top: auto; display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--tinta-border); }
+.tinta-small { font-size: 14px; padding: 8px 12px; }
+
+/* Fejléc */
+.tinta-main { min-width: 0; padding: 28px 36px 60px; }
+.tinta-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin: 0 auto 24px; max-width: 1180px; }
+.tinta-title { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.tinta-subtitle { margin-top: 4px !important; color: var(--tinta-muted); font-size: 15px; }
+.tinta-top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.tinta-school { font-size: 13px; color: var(--tinta-muted); max-width: 380px; }
+.tinta-timer {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: var(--tinta-chip-bg); color: var(--tinta-muted); font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.tinta-content { max-width: 1180px; margin: 0 auto; }
+
+/* Közös elemek */
+.tinta-section-title { font-size: 17px; font-weight: 600; margin: 26px 0 12px !important; }
+.tinta-section-title:first-child { margin-top: 0 !important; }
+.tinta-card {
+  background: var(--tinta-surface); border: 1px solid var(--tinta-border); border-radius: 20px;
+  padding: 16px 18px;
+}
+:root[data-tinta-theme="uveg"] .tinta-card { -webkit-backdrop-filter: var(--tinta-blur); backdrop-filter: var(--tinta-blur); }
+.tinta-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+.tinta-row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; }
+.tinta-row + .tinta-row { margin-top: 4px; }
+a.tinta-row:hover { background: var(--tinta-chip-bg); }
+.tinta-row-main { flex: 1; min-width: 0; }
+.tinta-row-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tinta-row-sub { color: var(--tinta-muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tinta-row-end { color: var(--tinta-muted); font-size: 14px; white-space: nowrap; }
+.tinta-empty { color: var(--tinta-muted); padding: 8px 4px; }
+.tinta-icon-circle {
+  width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--tinta-border); color: var(--tinta-text);
+}
+.tinta-tag {
+  padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  background: var(--tinta-container); color: var(--tinta-accent);
+}
+
+/* Jegykör */
+.tinta-bubble {
+  width: 42px; height: 42px; flex: none; border-radius: 50%; display: inline-grid; place-items: center;
+  font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--gc, var(--tinta-muted)) 24%, transparent); color: var(--gc-t, var(--tinta-text));
+}
+.tinta-bubble.sm { width: 30px; height: 30px; font-size: 15px; }
+.g5 { --gc: var(--g5); --gc-t: var(--g5-t); } .g4 { --gc: var(--g4); --gc-t: var(--g4-t); }
+.g3 { --gc: var(--g3); --gc-t: var(--g3-t); } .g2 { --gc: var(--g2); --gc-t: var(--g2-t); }
+.g1 { --gc: var(--g1); --gc-t: var(--g1-t); }
+
+.tinta-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 0; border-radius: 999px;
+  background: var(--tinta-chip-bg); color: var(--tinta-text); cursor: pointer; font-weight: 500;
+}
+.tinta-pill.is-on { background: var(--tinta-container); color: var(--tinta-accent); font-weight: 600; }
+
+/* Visszaváltó gomb az eredeti KRÉTA-n */
+.tinta-back {
+  position: fixed; right: 18px; bottom: 18px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 14px/1 'Outfit', system-ui, sans-serif; background: #2440C8; color: #fff;
+  box-shadow: 0 8px 24px rgba(20, 30, 80, .28);
+}
+
+/* Keskeny ablak: a menü felül, vízszintesen */
+@media (max-width: 900px) {
+  #tinta-app { grid-template-columns: 1fr; }
+  .tinta-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--tinta-border); }
+  .tinta-brand { padding: 4px 8px; }
+  .tinta-nav { display: flex; flex-wrap: wrap; }
+  .tinta-nav-item span { display: none; }
+  .tinta-side-foot { margin: 0 0 0 auto; display: flex; border: 0; padding: 0; }
+  .tinta-main { padding: 20px 16px 48px; }
+  .tinta-top { flex-direction: column; }
+  .tinta-top-right { align-items: flex-start; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { #tinta-app * { transition: none !important; animation: none !important; } }
+
+/* Kezdőlap */
+.tinta-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: start; }
+.tinta-home-col > section + section { margin-top: 26px; }
+.tinta-home-col .tinta-section-title { margin-top: 0 !important; }
+.tinta-news + .tinta-news { margin-top: 12px; }
+.tinta-news-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tinta-news-title { font-size: 17px; font-weight: 600; }
+.tinta-news-text { margin-top: 8px !important; white-space: pre-line; color: var(--tinta-text); font-size: 14.5px; line-height: 1.55; }
+.tinta-news-author { margin-top: 10px !important; color: var(--tinta-muted); font-size: 13px; }
+@media (max-width: 1100px) { .tinta-home { grid-template-columns: 1fr; } }
+
+/* Jegyek oldal */
+.tinta-summary { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 14px; }
+.tinta-stat { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 92px; }
+.tinta-stat-label { color: var(--tinta-muted); font-weight: 500; }
+.tinta-stat-value { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tinta-stat .tinta-bubble.is-avg { width: 64px; height: 64px; font-size: 20px; }
+.tinta-dist { align-items: stretch; }
+.tinta-dist .tinta-stat-label { align-self: center; }
+.tinta-dist-bars { display: flex; align-items: flex-end; gap: 10px; height: 96px; }
+.tinta-dist-col { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 3px; width: 26px; height: 100%; }
+.tinta-dist-bar { align-self: end; width: 100%; min-height: 4px; border-radius: 6px; background: var(--gc); }
+.tinta-dist-n, .tinta-dist-v { font-size: 12px; color: var(--tinta-muted); font-variant-numeric: tabular-nums; }
+.tinta-dist-v { font-weight: 600; color: var(--tinta-text); }
+
+.tinta-subject { display: flex; flex-direction: column; gap: 12px; }
+.tinta-subject-head { display: flex; align-items: center; gap: 14px; }
+.tinta-subject-head .tinta-bubble.is-avg { width: 52px; height: 52px; font-size: 16px; }
+.tinta-subject-names { min-width: 0; }
+.tinta-subject-name { font-size: 16.5px; font-weight: 600; line-height: 1.25; }
+.tinta-subject-meta { color: var(--tinta-muted); font-size: 13px; margin-top: 2px !important; }
+.tinta-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.tinta-bubble.is-heavy { box-shadow: 0 0 0 2px var(--tinta-surface), 0 0 0 3.5px var(--gc); }
+.tinta-specials { display: flex; flex-wrap: wrap; gap: 6px; }
+.tinta-subject-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: auto; }
+.tinta-grade-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; border-top: 1px solid var(--tinta-border); padding-top: 8px; }
+.tinta-grade-list[hidden] { display: none; }
+.tinta-grade-row { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 12px; }
+.tinta-grade-row:hover { background: var(--tinta-chip-bg); }
+.tinta-grade-row .tinta-row-title { font-weight: 500; font-size: 14.5px; }
+.tinta-grade-row .tinta-row-sub { font-size: 13px; }
+.tinta-grade-row .tinta-impact { margin: 0; }
+@media (max-width: 900px) { .tinta-summary { grid-template-columns: 1fr 1fr; } .tinta-dist { grid-column: 1 / -1; } }
+.tinta-news-more { margin-top: 12px; }
+
+/* Közös: eszköztár, címkeszínek, naptár-címek */
+.tinta-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.tinta-toolbar-end { margin-left: auto; }
+.tinta-icon-btn { padding: 7px 9px; }
+.tinta-tag.is-good { background: var(--tinta-up-bg); color: var(--tinta-up); }
+.tinta-tag.is-bad { background: var(--tinta-down-bg); color: var(--tinta-down); }
+.tinta-tag.is-warn { background: color-mix(in srgb, #E0A526 22%, transparent); color: var(--g3-t); }
+.tinta-day-title { font-size: 15px; font-weight: 600; color: var(--tinta-muted); margin: 22px 0 10px !important; }
+.tinta-day-title:first-child { margin-top: 0 !important; }
+.tinta-summary-4 { grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
+.tinta-stat.is-good .tinta-stat-value { color: var(--tinta-up); }
+.tinta-stat.is-bad .tinta-stat-value { color: var(--tinta-down); }
+.tinta-stat.is-warn .tinta-stat-value { color: var(--g3-t); }
+.tinta-summary-4 .tinta-stat-value { font-size: 24px; }
+.tinta-lesson-no { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tinta-link-btn { border: 0; background: none; padding: 4px 0; color: var(--tinta-accent) !important; font-weight: 600; cursor: pointer; }
+
+/* Órarend */
+.tinta-week-label { font-size: 17px; font-weight: 600; margin-left: 8px !important; }
+.tinta-week { display: grid; grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr)); gap: 12px; align-items: start; }
+.tinta-week-box.is-loading { opacity: .5; transition: opacity .2s; }
+.tinta-day { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.tinta-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 6px 10px; }
+.tinta-day-name { font-weight: 600; font-size: 16px; }
+.tinta-day-date { color: var(--tinta-muted); font-size: 13px; }
+.tinta-day.is-today .tinta-day-head { background: var(--tinta-container); color: var(--tinta-accent); border-radius: 12px; padding: 6px 10px; }
+.tinta-day.is-today .tinta-day-date { color: var(--tinta-accent); }
+.tinta-day-banner { padding: 8px 12px; border-radius: 12px; background: var(--tinta-container); color: var(--tinta-accent); font-weight: 600; font-size: 14px; }
+.tinta-lesson {
+  border-radius: 16px; background: var(--tinta-surface); border: 1px solid var(--tinta-border);
+  transition-property: border-color, box-shadow; transition-duration: .15s;
+}
+:root[data-tinta-theme="uveg"] .tinta-lesson { -webkit-backdrop-filter: var(--tinta-blur); backdrop-filter: var(--tinta-blur); }
+.tinta-lesson.is-now { border-color: var(--tinta-accent); box-shadow: 0 0 0 1px var(--tinta-accent) inset; }
+.tinta-lesson[open] { border-color: color-mix(in srgb, var(--tinta-accent) 45%, var(--tinta-border)); }
+.tinta-lesson-sum {
+  list-style: none; display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 15px; cursor: pointer;
+}
+.tinta-lesson-sum::-webkit-details-marker { display: none; }
+.tinta-lesson-sum:hover { background: var(--tinta-chip-bg); }
+.tinta-lesson-sum:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: -2px; }
+.tinta-lesson[open] > .tinta-lesson-sum { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.tinta-lesson-index { font-size: 20px; font-weight: 600; min-width: 18px; color: var(--tinta-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tinta-lesson-main { flex: 1; min-width: 0; display: grid; }
+.tinta-lesson-subject { font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.tinta-lesson-sub { color: var(--tinta-muted); font-size: 13px; margin-top: 2px; }
+.tinta-lesson-topic { font-size: 13px; margin-top: 4px; color: var(--tinta-text); opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tinta-lesson-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tinta-lesson-tags .tinta-tag { font-size: 11px; padding: 2px 7px; }
+.tinta-lesson-side { display: grid; justify-items: end; gap: 6px; }
+.tinta-lesson-time { white-space: pre; text-align: right; font-size: 12px; color: var(--tinta-muted); font-variant-numeric: tabular-nums; line-height: 1.35; }
+.tinta-lesson-chev { color: var(--tinta-muted); rotate: 90deg; }
+.tinta-lesson[open] .tinta-lesson-chev { rotate: -90deg; color: var(--tinta-accent); }
+.tinta-lesson.is-cancelled .tinta-lesson-subject, .tinta-lesson.is-cancelled .tinta-lesson-sub { text-decoration: line-through; opacity: .6; }
+
+/* Lenyitott óra: a tartalom a ::details-content-ben; magasság-animáció csak ha a böngésző tudja
+   (interpolate-size), és ha a felhasználó nem kért kevesebb mozgást. */
+.tinta-lesson::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+.tinta-lesson:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tinta-lesson::details-content {
+    transition: block-size .25s ease-out, content-visibility .25s ease-out allow-discrete;
+  }
+  .tinta-lesson-chev { transition: rotate .2s ease-out, color .15s; }
+}
+.tinta-lesson-more { padding: 4px 14px 14px; border-top: 1px solid var(--tinta-border); }
+.tinta-info { display: grid; gap: 8px; margin: 10px 0 0; }
+.tinta-info-row { display: grid; gap: 1px; font-size: 13.5px; }
+.tinta-info-row dt { color: var(--tinta-muted); margin: 0; font-size: 12px; }
+.tinta-info-row dd { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.tinta-info-text, .tinta-info-meta { overflow-wrap: anywhere; }
+.tinta-info-hw { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--tinta-chip-bg); }
+.tinta-info-label { display: block; font-size: 12px; font-weight: 600; color: var(--tinta-accent); margin-bottom: 4px; }
+.tinta-info-text { white-space: pre-line; font-size: 13.5px; line-height: 1.5; text-wrap: pretty; }
+.tinta-info-meta { margin-top: 6px !important; font-size: 12.5px; color: var(--tinta-muted); }
+
+/* Nyomásra apró visszajelzés a gombokon */
+.tinta-pill { transition-property: scale, background-color, color; transition-duration: .12s; }
+.tinta-pill:active { scale: .96; }
+
+/* Házi feladatok */
+.tinta-hw { display: grid; gap: 10px; }
+.tinta-hw-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tinta-hw-text { white-space: pre-line; font-size: 14.5px; line-height: 1.55; }
+.tinta-hw-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (max-width: 1100px) {
+  .tinta-week { grid-template-columns: 1fr; }
+  .tinta-summary-4 { grid-template-columns: 1fr 1fr; }
+}
+
+/* Üzenetek */
+.tinta-search {
+  margin-left: auto; min-width: 260px; padding: 8px 14px; border-radius: 999px; font: inherit;
+  border: 1px solid var(--tinta-border); background: var(--tinta-surface); color: var(--tinta-text);
+}
+.tinta-search:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: 1px; }
+.tinta-msg-layout { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.tinta-msg-list { padding: 6px; max-height: calc(100vh - 220px); overflow-y: auto; display: grid; gap: 2px; }
+.tinta-msg-row {
+  display: grid; gap: 2px; width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer;
+  padding: 10px 12px; border-radius: 14px; color: var(--tinta-text) !important;
+}
+.tinta-msg-row:hover { background: var(--tinta-chip-bg); }
+.tinta-msg-row.is-selected { background: var(--tinta-container); }
+.tinta-msg-row:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: -2px; }
+.tinta-msg-row-top { display: flex; justify-content: space-between; gap: 8px; }
+.tinta-msg-sender { font-size: 14px; color: var(--tinta-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tinta-msg-date { font-size: 12.5px; color: var(--tinta-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tinta-msg-subject { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tinta-msg-row.is-unread .tinta-msg-sender, .tinta-msg-row.is-unread .tinta-msg-subject { color: var(--tinta-text); font-weight: 600; }
+.tinta-msg-row.is-unread .tinta-msg-sender::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--tinta-accent); vertical-align: middle;
+}
+.tinta-msg-reader { min-height: 320px; position: sticky; top: 16px; }
+.tinta-msg-title { font-size: 21px; font-weight: 600; }
+.tinta-msg-meta { margin-top: 6px !important; color: var(--tinta-muted); font-size: 14px; }
+.tinta-msg-meta strong { color: var(--tinta-text); font-weight: 600; }
+.tinta-msg-text { margin-top: 16px; white-space: pre-line; line-height: 1.6; font-size: 15px; overflow-wrap: anywhere; }
+.tinta-msg-att { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tinta-att-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; }
+.tinta-att-btn:hover { background: var(--tinta-chip-bg); }
+.tinta-att-btn:disabled { opacity: .6; cursor: default; }
+.tinta-msg-previews { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.tinta-msg-previews:empty { display: none; }
+.tinta-msg-img { max-width: 100%; height: auto; border-radius: 14px; box-shadow: var(--tinta-shadow); }
+@media (max-width: 1000px) { .tinta-msg-layout { grid-template-columns: 1fr; } .tinta-msg-reader { position: static; } .tinta-search { min-width: 0; width: 100%; } }
+
+/* ===================================================================
+   Kinézet 2 (2026-11-28): közelebb a Tinta apphoz.
+   Keret nélküli kártyák halk árnyékkal, lebegő oldalsáv, app-szerű sorok és pirulák,
+   témához illő vékony görgetősáv.
+   =================================================================== */
+
+/* Görgetősáv: szabványos scrollbar-color/width (Chrome 121+, Firefox). A csúszka ≥3:1 kontrasztú. */
+html[data-tinta-shell="on"], .tinta-app .tinta-msg-list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tinta-scroll-thumb) transparent;
+}
+@media (prefers-contrast: more) {
+  html[data-tinta-shell="on"], .tinta-app .tinta-msg-list { scrollbar-color: var(--tinta-text) var(--tinta-bg); }
+}
+html[data-tinta-shell="on"] { scrollbar-gutter: stable; }
+
+/* Kártyák: keret helyett árnyék (a sötét témában az árnyék egy halvány gyűrű). */
+.tinta-card, .tinta-lesson, .tinta-subject {
+  border: 1px solid transparent; box-shadow: var(--tinta-shadow);
+}
+.tinta-card { border-radius: 22px; }
+
+/* Lebegő oldalsáv */
+#tinta-app { grid-template-columns: 264px minmax(0, 1fr); }
+.tinta-side {
+  top: 12px; height: calc(100vh - 24px); margin: 12px 0 12px 12px; border: 0; border-radius: 24px;
+  box-shadow: var(--tinta-shadow); padding: 18px 12px;
+}
+.tinta-nav-item { font-size: 15px; }
+.tinta-nav-item svg { flex: none; }
+.tinta-title { text-wrap: balance; }
+
+/* Pirulák és címkék, mint az appban */
+.tinta-pill { padding: 8px 16px; }
+.tinta-room {
+  flex: none; padding: 2px 8px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+  background: var(--tinta-container); color: var(--tinta-accent); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Jegyek ---------- */
+.tinta-grades-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; margin-bottom: 8px; }
+.tinta-hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 10px 16px;
+  padding: 22px 24px 18px; border-radius: 26px; background: var(--tinta-container); color: var(--tinta-text);
+}
+.tinta-hero-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.tinta-hero-label { flex-basis: 100%; font-size: 15px; color: var(--tinta-muted); font-weight: 500; }
+.tinta-hero-value { font-size: 52px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.tinta-hero-trend { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tinta-hero-trend.is-up { color: var(--tinta-up); }
+.tinta-hero-trend.is-down { color: var(--tinta-down); }
+.tinta-hero-chips { display: flex; gap: 8px; }
+.tinta-hero-chip {
+  display: grid; justify-items: center; padding: 8px 14px; border-radius: 16px;
+  background: color-mix(in srgb, var(--tinta-surface) 55%, transparent);
+}
+.tinta-hero-chip strong { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tinta-hero-chip span { font-size: 12px; color: var(--tinta-muted); }
+.tinta-spark { grid-column: 1 / -1; width: 100%; height: 64px; color: var(--tinta-accent); }
+.tinta-dist { display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.tinta-dist-bars { height: auto; min-height: 110px; justify-content: space-around; }
+
+.tinta-subject-list { display: grid; gap: 10px; }
+.tinta-subject { display: block; padding: 0; border-radius: 20px; background: var(--tinta-surface); }
+:root[data-tinta-theme="uveg"] .tinta-subject { -webkit-backdrop-filter: var(--tinta-blur); backdrop-filter: var(--tinta-blur); }
+.tinta-subject-sum {
+  list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; cursor: pointer;
+}
+.tinta-subject-sum::-webkit-details-marker { display: none; }
+.tinta-subject-sum:hover { background: var(--tinta-chip-bg); }
+.tinta-subject-sum:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: -2px; }
+.tinta-subject[open] > .tinta-subject-sum { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.tinta-subject .tinta-icon-circle { width: 38px; height: 38px; color: var(--tinta-muted); }
+.tinta-subject-names { display: grid; min-width: 0; flex: 1 1 auto; }
+.tinta-subject-name { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tinta-subject-meta { font-size: 12.5px; color: var(--tinta-muted); }
+.tinta-subject .tinta-dots { flex: 0 1 auto; justify-content: flex-end; gap: 4px; max-width: 42%; }
+.tinta-subject .tinta-bubble.sm { width: 26px; height: 26px; font-size: 13.5px; }
+.tinta-avg-pill {
+  flex: none; min-width: 58px; text-align: center; padding: 5px 10px; border-radius: 10px;
+  font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--gc, var(--tinta-muted)) 30%, transparent); color: var(--gc-t, var(--tinta-text));
+}
+.tinta-subject-more { padding: 6px 14px 14px; border-top: 1px solid var(--tinta-border); display: grid; gap: 10px; }
+.tinta-subject-more .tinta-subject-actions { margin-top: 6px; }
+.tinta-subject-more .tinta-grade-list { border-top: 0; padding-top: 0; }
+.tinta-subject::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+.tinta-subject:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tinta-subject::details-content { transition: block-size .25s ease-out, content-visibility .25s ease-out allow-discrete; }
+}
+
+/* ---------- Órarend ---------- */
+.tinta-week-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+  background: var(--tinta-chip-bg);
+}
+.tinta-week-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer;
+  background: transparent; color: var(--tinta-text);
+}
+.tinta-week-btn:hover { background: var(--tinta-surface); }
+.tinta-week-btn:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: 1px; }
+.tinta-week-label { min-width: 70px; text-align: center; font-weight: 600; font-size: 16px; margin: 0 !important; font-variant-numeric: tabular-nums; }
+.tinta-week-dates { color: var(--tinta-muted); font-size: 14px; }
+
+.tinta-day-head { flex-direction: column; align-items: center; gap: 0; padding: 6px 4px 8px; border-radius: 16px; }
+.tinta-day-name { font-size: 14px; font-weight: 500; color: var(--tinta-muted); }
+.tinta-day-date { font-size: 22px; font-weight: 600; color: var(--tinta-text); font-variant-numeric: tabular-nums; }
+.tinta-day.is-today .tinta-day-head { background: var(--tinta-container); padding: 6px 4px 8px; }
+.tinta-day.is-today .tinta-day-name, .tinta-day.is-today .tinta-day-date { color: var(--tinta-accent); }
+
+.tinta-lesson-wrap { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 6px; align-items: start; }
+.tinta-lesson-left { display: grid; justify-items: start; padding-top: 10px; }
+.tinta-lesson-left .tinta-lesson-index { font-size: 17px; font-weight: 600; color: var(--tinta-text); min-width: 0; }
+.tinta-lesson-left .tinta-lesson-time { text-align: left; font-size: 11.5px; line-height: 1.3; }
+.tinta-lesson-wrap.is-now .tinta-lesson-index { color: var(--tinta-accent); }
+.tinta-lesson { background: var(--tinta-surface); }
+.tinta-lesson.is-now { box-shadow: 0 0 0 2px var(--tinta-accent); }
+.tinta-lesson-sum { align-items: center; padding: 11px 12px; }
+.tinta-lesson-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tinta-lesson-subject { font-size: 15px; }
+.tinta-lesson-sum .tinta-lesson-chev { display: none; }
+
+.tinta-news-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Kezdőlap 2: következő óra, átlag, mai órák ---------- */
+.tinta-home-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; margin-bottom: 26px; }
+.tinta-next { display: grid; align-content: start; gap: 6px; padding: 22px 24px; min-height: 168px; }
+.tinta-next-label { font-size: 12.5px; font-weight: 600; color: var(--tinta-accent); text-transform: uppercase; letter-spacing: .06em; }
+.tinta-next-title { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+.tinta-next-title .tinta-room { font-size: 15px; padding: 3px 10px; }
+.tinta-next-meta { display: flex; align-items: center; gap: 4px; color: var(--tinta-text); font-size: 15px; font-variant-numeric: tabular-nums; }
+.tinta-next-sub { color: var(--tinta-muted); font-size: 14px; }
+.tinta-next-topic { font-size: 14px; color: var(--tinta-text); opacity: .85; }
+a.tinta-home-avg { display: grid; align-content: start; gap: 6px; grid-template-columns: 1fr; text-decoration: none; }
+a.tinta-home-avg:hover { filter: brightness(.98); }
+a.tinta-home-avg:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: 2px; }
+.tinta-avg-meta { color: var(--tinta-muted); font-size: 14px; }
+.tinta-avg-bar { display: block; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--tinta-surface) 60%, transparent); overflow: hidden; margin-top: 6px; }
+.tinta-avg-fill { display: block; height: 100%; border-radius: inherit; background: var(--gc); }
+.tinta-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tinta-section-head .tinta-section-title { margin-top: 0 !important; }
+.tinta-section-link { font-size: 14px; }
+.tinta-today { padding: 8px; }
+.tinta-today-row { gap: 12px; }
+.tinta-today-row.is-now { background: var(--tinta-container); }
+.tinta-today-row.is-cancelled .tinta-row-title, .tinta-today-row.is-cancelled .tinta-row-sub { text-decoration: line-through; opacity: .6; }
+.tinta-today-no { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; font-weight: 600; font-size: 13px; background: var(--tinta-chip-bg); color: var(--tinta-muted); font-variant-numeric: tabular-nums; }
+.tinta-today-row.is-now .tinta-today-no { background: var(--tinta-accent); color: var(--tinta-on-accent); }
+.tinta-today-time { white-space: pre; font-size: 12.5px; line-height: 1.3; color: var(--tinta-muted); font-variant-numeric: tabular-nums; min-width: 38px; }
+.tinta-today-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-items: center; }
+.tinta-today-tags .tinta-tag { font-size: 11px; padding: 2px 7px; }
+.tinta-home-col > section + section { margin-top: 26px; }
+@media (max-width: 1100px) { .tinta-home-top { grid-template-columns: 1fr; } }
+.tinta-next-after { margin-top: 6px !important; padding-top: 10px; border-top: 1px solid var(--tinta-border); font-size: 14px; color: var(--tinta-muted); }
+
+/* ---------- Órarend: kattintható óra + felugró ablak (2026-11-28) ---------- */
+button.tinta-lesson {
+  display: flex; width: 100%; padding: 11px 12px; border-radius: 16px; cursor: pointer; text-align: left;
+  font: inherit; color: var(--tinta-text); background: var(--tinta-surface);
+  transition-property: box-shadow, background-color, scale; transition-duration: .15s;
+}
+button.tinta-lesson:hover { background: var(--tinta-chip-bg); }
+button.tinta-lesson:active { scale: .98; }
+button.tinta-lesson:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: 2px; }
+button.tinta-lesson .tinta-lesson-main { width: 100%; }
+
+.tinta-dialog {
+  width: min(640px, calc(100vw - 32px)); max-height: min(86vh, 900px); padding: 0; border: 0; border-radius: 26px;
+  background: var(--tinta-surface); color: var(--tinta-text); box-shadow: 0 24px 64px rgba(10, 16, 40, .28);
+  font: 400 15px/1.45 'Outfit', system-ui, sans-serif; overscroll-behavior: contain;
+}
+:root[data-tinta-theme="uveg"] .tinta-dialog { background: var(--tinta-bg); }
+.tinta-dialog::backdrop {
+  background: rgba(10, 14, 30, .38); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  overflow: hidden; overscroll-behavior: contain;
+}
+.tinta-dialog-head { display: flex; align-items: flex-start; gap: 12px; padding: 22px 22px 8px 24px; }
+.tinta-dialog-titles { flex: 1; min-width: 0; }
+.tinta-dialog-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
+.tinta-dialog-sub { margin: 4px 0 0; color: var(--tinta-muted); font-size: 14.5px; }
+.tinta-dialog-head .tinta-room { margin-top: 4px; font-size: 14px; padding: 3px 10px; }
+.tinta-dialog-close {
+  position: relative; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer;
+  font-size: 22px; line-height: 1; background: var(--tinta-chip-bg); color: var(--tinta-text);
+}
+.tinta-dialog-close::after { content: ''; position: absolute; inset: -4px; } /* 44px találati terület */
+.tinta-dialog-close:hover { background: var(--tinta-container); color: var(--tinta-accent); }
+.tinta-dialog-close:focus-visible { outline: 2px solid var(--tinta-accent); outline-offset: 2px; }
+.tinta-dialog > .tinta-lesson-tags { padding: 0 24px; margin-top: 4px; }
+.tinta-dialog-body { padding: 8px 24px 24px; }
+.tinta-dialog .tinta-info { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin-top: 12px; }
+.tinta-dialog .tinta-info-row dt { font-size: 12.5px; }
+.tinta-dialog .tinta-info-row dd { font-size: 15px; font-weight: 500; }
+.tinta-dialog .tinta-info-hw { margin-top: 18px; padding: 14px 16px; border-radius: 16px; }
+.tinta-dialog .tinta-info-text { font-size: 15px; }
+@media (max-width: 560px) { .tinta-dialog .tinta-info { grid-template-columns: 1fr; } }
+
+/* Megnyitás: halk felúszás; kevesebb mozgás kérésekor nincs animáció. */
+@media (prefers-reduced-motion: no-preference) {
+  .tinta-dialog[open] { transition: opacity .18s ease-out, translate .18s ease-out; }
+  @starting-style { .tinta-dialog[open] { opacity: 0; translate: 0 8px; } }
+  .tinta-dialog[open]::backdrop { transition: opacity .18s ease-out; }
+  @starting-style { .tinta-dialog[open]::backdrop { opacity: 0; } }
+}
+
+/* ---------- Több menü: listaoldalak ---------- */
+.tinta-more-list a[aria-current="page"] { background: var(--tinta-container); color: var(--tinta-accent) !important; font-weight: 600; }
+.tinta-list-count { color: var(--tinta-muted); font-size: 14px; }
+.tinta-list-card { padding: 6px; }
+.tinta-list-item { display: flex; align-items: flex-start; gap: 14px; padding: 12px; border-radius: 16px; }
+.tinta-list-item + .tinta-list-item { border-top: 1px solid var(--tinta-border); border-radius: 0; }
+.tinta-list-item .tinta-icon-circle { width: 38px; height: 38px; color: var(--tinta-muted); }
+.tinta-list-sub { color: var(--tinta-muted); font-size: 14px; margin-top: 2px; text-wrap: pretty; }
+.tinta-list-text { margin-top: 8px !important; white-space: pre-line; font-size: 14.5px; line-height: 1.55; text-wrap: pretty; overflow-wrap: anywhere; }
+.tinta-list-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tinta-list-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+
+/* Az oldalsáv menüje görgethető, ha a "Több" lista hosszú; a lenti gombok a helyükön maradnak. */
+.tinta-side { min-height: 0; }
+.tinta-side .tinta-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; scrollbar-width: thin; scrollbar-color: var(--tinta-scroll-thumb) transparent; }
+.tinta-side-foot { flex: none; }
+
+/* ---------- Keret mód: KRÉTA-tartalom a Tinta-oldalsávval ---------- */
+html[data-tinta-frame] .page-wrapper > .main-header,
+html[data-tinta-frame] #layout_navigationBar,
+html[data-tinta-frame] .page-wrapper > .main-footer1,
+html[data-tinta-frame] .page-wrapper > .main-footer2 { display: none !important; }
+html[data-tinta-frame] .page-wrapper { margin-left: 276px !important; padding: 16px 24px 32px 12px !important; min-height: 100vh; }
+html[data-tinta-frame] body { background: var(--tinta-bg) !important; }
+html[data-tinta-frame] .main-wrapper, html[data-tinta-frame] .main-content { background: transparent !important; }
+html[data-tinta-frame] .main-content { border-radius: 22px; }
+html[data-tinta-frame] #layout_slidePanel {
+  background: var(--tinta-surface) !important; border-radius: 22px; box-shadow: var(--tinta-shadow); padding: 16px !important; color: var(--tinta-text) !important;
+}
+#tinta-app.tinta-frame { position: fixed; left: 0; top: 0; z-index: 1000; display: block; width: 276px; height: 100vh; min-height: 0; }
+#tinta-app.tinta-frame .tinta-side { height: calc(100vh - 24px); }
+#tinta-app.tinta-frame .tinta-timer { margin: 4px 12px 8px; align-self: flex-start; }
+@media (max-width: 900px) {
+  html[data-tinta-frame] .page-wrapper { margin-left: 0 !important; margin-top: 64px !important; }
+  #tinta-app.tinta-frame { width: 100%; height: auto; }
+  #tinta-app.tinta-frame .tinta-side { height: auto; }
+}
+
+/* ---------- Szerepválasztó (Adminisztracio/BelepesKezelo): csak átszínezés, a KRÉTA gombjai működnek ---------- */
+:root[data-tinta-theme] body:has(.Box-Container) { background: var(--tinta-bg) !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme] body:has(.Box-Container) .main-header,
+:root[data-tinta-theme] body:has(.Box-Container) .main-header * { background: transparent !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme] .Box-Container { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 18px; padding: 24px; }
+:root[data-tinta-theme] .Box-Item {
+  display: grid !important; place-items: center; align-content: center; gap: 16px; width: 220px !important; height: 210px !important;
+  margin: 0 !important; padding: 20px !important; border: 0 !important; border-radius: 26px !important;
+  background: var(--tinta-surface) !important; box-shadow: var(--tinta-shadow) !important; cursor: pointer;
+  text-decoration: none !important; transition-property: scale, background-color; transition-duration: .15s;
+}
+:root[data-tinta-theme="uveg"] .Box-Item { -webkit-backdrop-filter: var(--tinta-blur); backdrop-filter: var(--tinta-blur); }
+:root[data-tinta-theme] .Box-Item:hover { background: var(--tinta-chip-bg) !important; }
+:root[data-tinta-theme] .Box-Item:active { scale: .97; }
+:root[data-tinta-theme] .Box-Icon {
+  display: grid !important; place-items: center; width: 84px !important; height: 84px !important; margin: 0 !important; padding: 0 !important;
+  box-sizing: border-box !important; border-radius: 50% !important; background: var(--tinta-container) !important; box-shadow: none !important;
+}
+:root[data-tinta-theme] .Box-Icon i { font-size: 34px !important; color: var(--tinta-accent) !important; }
+:root[data-tinta-theme] .Box-Icon img { width: 52px !important; height: auto !important; filter: brightness(0) saturate(100%) invert(22%) sepia(86%) saturate(3600%) hue-rotate(228deg) brightness(.92); }
+:root[data-tinta-theme][data-tinta-mode="dark"] .Box-Icon img { filter: brightness(0) saturate(100%) invert(72%) sepia(26%) saturate(1400%) hue-rotate(196deg); }
+:root[data-tinta-theme] .Box-Icon.KijelentkezesIcon { background: var(--tinta-down-bg) !important; }
+:root[data-tinta-theme] .Box-Icon.KijelentkezesIcon i { color: var(--tinta-down) !important; }
+:root[data-tinta-theme] .Box-Text {
+  position: static !important; width: auto !important; margin: 0 !important; padding: 0 !important; background: transparent !important;
+  color: var(--tinta-text) !important; font: 600 16px/1.3 'Outfit', system-ui, sans-serif !important; text-align: center; box-shadow: none !important;
+}
+
+/* ---------- Belépőoldal és Intézménykereső (idp / intezmenykereso): csak átszínezés ----------
+   A mezők, a jelszó és a gombok működéséhez nem nyúlunk. */
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) body {
+  background: var(--tinta-bg) !important; color: var(--tinta-text) !important;
+  font-family: 'Outfit', system-ui, sans-serif !important;
+}
+:root[data-tinta-theme="uveg"]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) body {
+  background: var(--tinta-page-bg) !important; background-attachment: fixed !important;
+}
+:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"])[data-tinta-theme] header .logo,
+:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"])[data-tinta-theme] img[src*="logo"] {
+  filter: brightness(0) saturate(100%) invert(22%) sepia(86%) saturate(3600%) hue-rotate(228deg) brightness(.92);
+}
+:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"])[data-tinta-theme][data-tinta-mode="dark"] header .logo,
+:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"])[data-tinta-theme][data-tinta-mode="dark"] img[src*="logo"] {
+  filter: brightness(0) saturate(100%) invert(72%) sepia(26%) saturate(1400%) hue-rotate(196deg);
+}
+:root[data-tinta-theme][data-tinta-site="idp"] .main-container { max-width: 480px !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .page-title {
+  background: transparent !important; color: var(--tinta-text) !important; padding: 8px 4px 14px !important; text-align: center;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .page-title * { color: inherit !important; font-family: inherit !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .page-title h5 { font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important; text-wrap: balance; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .page-title span { color: var(--tinta-muted) !important; font-size: 14px !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .card {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important;
+  border-radius: 26px !important; box-shadow: var(--tinta-shadow) !important; padding: 20px 24px !important;
+}
+:root[data-tinta-theme="uveg"]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .card { -webkit-backdrop-filter: var(--tinta-blur); backdrop-filter: var(--tinta-blur); }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .form-control,
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .input-group-text {
+  background: var(--tinta-bg) !important; color: var(--tinta-text) !important; border: 1px solid var(--tinta-border) !important;
+  border-radius: 14px !important; min-height: 48px; font-family: inherit !important; font-size: 15.5px !important;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .input-group > .form-control { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .input-group > .input-group-text { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; color: var(--tinta-muted) !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .form-control::placeholder { color: var(--tinta-muted) !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .form-control:focus {
+  border-color: var(--tinta-accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tinta-accent) 25%, transparent) !important; outline: none !important;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .btn:not(.btn-link) {
+  background: var(--tinta-accent) !important; color: var(--tinta-on-accent) !important; border: 0 !important;
+  border-radius: 999px !important; padding: 10px 22px !important; font-weight: 600 !important; font-family: inherit !important;
+  text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .btn:not(.btn-link):hover { filter: brightness(1.08); }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .btn:focus-visible { outline: 2px solid var(--tinta-accent) !important; outline-offset: 2px; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) a { color: var(--tinta-accent) !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .alert-primary {
+  background: var(--tinta-container) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 22px !important;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .alert-primary .alert-heading { color: var(--tinta-accent) !important; font-weight: 600 !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) footer,
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) footer * { color: var(--tinta-muted) !important; }
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .modal-content {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 22px !important;
+}
+:root[data-tinta-theme][data-tinta-site="intezmenykereso"] .page-title h4 { font-size: 22px !important; font-weight: 600 !important; }
+
+/* ---------- e-Ügyintézés (Angular/PrimeNG) többi oldala: Tinta-színek, a működéshez nem nyúlunk ---------- */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] body { background: var(--tinta-bg) !important; color: var(--tinta-text) !important; font-family: 'Outfit', system-ui, sans-serif !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar {
+  background: var(--tinta-surface) !important; background-image: none !important; box-shadow: var(--tinta-shadow) !important;
+  border-radius: 24px !important; margin: 12px !important; height: calc(100vh - 24px) !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar * { color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar a { border-radius: 999px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar a:hover,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar a.active-route,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .active-menuitem > a { background: var(--tinta-container) !important; color: var(--tinta-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar img { filter: brightness(0) saturate(100%) invert(22%) sepia(86%) saturate(3600%) hue-rotate(228deg) brightness(.92); }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"][data-tinta-mode="dark"] .layout-sidebar img { filter: brightness(0) saturate(100%) invert(72%) sepia(26%) saturate(1400%) hue-rotate(196deg); }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar { background: transparent !important; box-shadow: none !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar * { color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .card,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-tablist,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-footer {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; box-shadow: var(--tinta-shadow);
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .card { border-radius: 24px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-tablist-active-bar { background: var(--tinta-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-tab { color: var(--tinta-muted) !important; background: transparent !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-tab-active { color: var(--tinta-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-header,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-paginator {
+  background: var(--tinta-container) !important; color: var(--tinta-accent) !important; border: 0 !important; border-radius: 16px !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-header *,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-paginator * { color: var(--tinta-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-thead > tr > th,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-tbody > tr,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-tbody > tr > td {
+  background: transparent !important; color: var(--tinta-text) !important; border-color: var(--tinta-border) !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-tbody > tr:hover { background: var(--tinta-chip-bg) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-inputtext,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datepicker-input {
+  background: var(--tinta-bg) !important; color: var(--tinta-text) !important; border: 1px solid var(--tinta-border) !important; border-radius: 12px !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-button:not(.p-button-text):not(.p-button-secondary) {
+  background: var(--tinta-accent) !important; border-color: var(--tinta-accent) !important; color: var(--tinta-on-accent) !important; border-radius: 999px !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-button-secondary { background: var(--tinta-chip-bg) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 999px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-dialog, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-dialog * { background-color: var(--tinta-surface); color: var(--tinta-text); }
+
+/* ---------- Keret mód: a KRÉTA-tartalom elemei Tinta-stílusban (világos és sötét) ---------- */
+html[data-tinta-frame] .main-wrapper { color: var(--tinta-text) !important; font-family: 'Outfit', system-ui, sans-serif !important; }
+html[data-tinta-frame] .main-wrapper :is(h1, h2, h3, h4, h5) { color: var(--tinta-text) !important; font-family: inherit !important; font-weight: 600 !important; }
+html[data-tinta-frame] .main-wrapper :is(p, li, td, th, span, div, b, strong) { color: inherit; }
+html[data-tinta-frame] .main-wrapper :is(label, .searchPanelLabel, .windowInputLabel, .k-checkbox-label) { color: var(--tinta-muted) !important; font-family: inherit !important; }
+html[data-tinta-frame] .main-wrapper a:not(.k-button):not(.k-link) { color: var(--tinta-accent) !important; }
+html[data-tinta-frame] .main-wrapper hr { border-color: var(--tinta-border) !important; }
+
+/* Gombok */
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-button,
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .btn {
+  background: var(--tinta-accent) !important; background-image: none !important; color: var(--tinta-on-accent) !important;
+  border: 0 !important; border-radius: 999px !important; padding: 8px 18px !important; box-shadow: none !important;
+  font: 600 14px/1.2 'Outfit', system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; height: auto !important;
+}
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-button:hover { filter: brightness(1.08); }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-button:focus-visible { outline: 2px solid var(--tinta-accent) !important; outline-offset: 2px; }
+html[data-tinta-frame] .main-wrapper .searchPanelGombTorles { background: var(--tinta-down-bg) !important; color: var(--tinta-down) !important; }
+html[data-tinta-frame] .main-wrapper .searchPanelGombKereses { background: var(--tinta-accent) !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-button.k-state-disabled,
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-button.inactiveBtn { background: var(--tinta-chip-bg) !important; color: var(--tinta-muted) !important; opacity: 1 !important; }
+
+/* Függőleges oldalfülek (pl. KÉRDŐÍVEK / SZŰRÉS / TIPP) */
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item,
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item * {
+  background: var(--tinta-chip-bg) !important; color: var(--tinta-muted) !important; border: 0 !important; box-shadow: none !important;
+}
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item { border-radius: 14px !important; margin-bottom: 6px !important; overflow: hidden; }
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item:not(.closed):not(.disabled),
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item:not(.closed):not(.disabled) * { background: var(--tinta-accent) !important; color: var(--tinta-on-accent) !important; }
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item.disabled,
+html[data-tinta-frame] .main-wrapper .sidebar-tab-item.disabled * { background: transparent !important; color: var(--tinta-border) !important; }
+
+/* Vízszintes fülsor (Kendo TabStrip) */
+html[data-tinta-frame] .main-wrapper .k-tabstrip, html[data-tinta-frame] .main-wrapper .k-tabstrip-items { background: transparent !important; border: 0 !important; }
+html[data-tinta-frame] .main-wrapper .k-tabstrip-items { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px !important; border-radius: 999px; background: var(--tinta-chip-bg) !important; }
+html[data-tinta-frame] .main-wrapper .k-tabstrip-items .k-item { background: transparent !important; border: 0 !important; border-radius: 999px !important; margin: 0 !important; }
+html[data-tinta-frame] .main-wrapper .k-tabstrip-items .k-item .k-link { color: var(--tinta-muted) !important; padding: 8px 16px !important; font-family: inherit !important; }
+html[data-tinta-frame] .main-wrapper .k-tabstrip-items .k-item:is(.k-state-active, .k-tab-on-top) { background: var(--tinta-surface) !important; box-shadow: 0 1px 3px rgba(0,0,0,.12) !important; }
+html[data-tinta-frame] .main-wrapper .k-tabstrip-items .k-item:is(.k-state-active, .k-tab-on-top) .k-link { color: var(--tinta-accent) !important; font-weight: 600; }
+html[data-tinta-frame] .main-wrapper .k-tabstrip > .k-content, html[data-tinta-frame] .main-wrapper .k-tabstrip .k-content { background: transparent !important; border: 0 !important; color: var(--tinta-text) !important; }
+
+/* Mezők, legördülők, dátumválasztók */
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-textbox, input.k-input, .k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap, textarea, select, input[type="text"]) {
+  background: var(--tinta-bg) !important; color: var(--tinta-text) !important; border: 1px solid var(--tinta-border) !important;
+  border-radius: 12px !important; box-shadow: none !important; font-family: inherit !important;
+}
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap) :is(input, .k-input) { border: 0 !important; background: transparent !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-dropdown, html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-widget.k-header { background: transparent !important; border: 0 !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-select, .k-icon) { color: var(--tinta-muted) !important; background: transparent !important; }
+html[data-tinta-frame] .k-animation-container .k-list-container, html[data-tinta-frame] .k-popup.k-list-container {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 14px !important; box-shadow: var(--tinta-shadow), 0 10px 30px rgba(0,0,0,.18) !important;
+}
+html[data-tinta-frame] .k-list-container .k-item { color: var(--tinta-text) !important; border-radius: 8px !important; }
+html[data-tinta-frame] .k-list-container .k-item:is(.k-state-hover, .k-state-focused, .k-state-selected) { background: var(--tinta-container) !important; color: var(--tinta-accent) !important; box-shadow: none !important; }
+
+/* Táblázatok a tartalomban és a felugró ablakokban */
+html[data-tinta-frame] :is(.main-wrapper, .k-window) table { background: transparent !important; color: var(--tinta-text) !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(td, th) { border-color: var(--tinta-border) !important; color: var(--tinta-text) !important; background: transparent !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) tr:nth-child(even) > td { background: var(--tinta-chip-bg) !important; }
+html[data-tinta-frame] .main-wrapper .k-grid { background: var(--tinta-surface) !important; border: 0 !important; border-radius: 16px !important; overflow: hidden; }
+html[data-tinta-frame] .main-wrapper .k-grid-header, html[data-tinta-frame] .main-wrapper .k-grid-header th { background: var(--tinta-chip-bg) !important; color: var(--tinta-text) !important; }
+
+/* KRÉTA felugró ablakok (pl. Szakképzési ösztöndíj): Tinta-kártya */
+html[data-tinta-frame] .k-window, html[data-tinta-shell] .k-window {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 22px !important;
+  box-shadow: 0 24px 64px rgba(10, 16, 40, .3) !important; overflow: hidden; font-family: 'Outfit', system-ui, sans-serif !important;
+}
+html[data-tinta-frame] .k-window .k-window-titlebar, html[data-tinta-shell] .k-window .k-window-titlebar {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border-bottom: 1px solid var(--tinta-border) !important;
+}
+html[data-tinta-frame] .k-window :is(.k-window-title, .k-window-titlebar *), html[data-tinta-shell] .k-window :is(.k-window-title, .k-window-titlebar *) { color: var(--tinta-text) !important; font-weight: 600 !important; }
+html[data-tinta-frame] .k-window .k-window-content, html[data-tinta-shell] .k-window .k-window-content { background: transparent !important; color: var(--tinta-text) !important; }
+html[data-tinta-frame] .k-overlay, html[data-tinta-shell] .k-overlay { background: rgba(10, 14, 30, .38) !important; opacity: 1 !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+/* A KRÉTA beégetett fehér/szürke dobozai: a kártya színét vegyék át (sötétben is olvasható legyen). */
+html[data-tinta-frame] #layout_slidePanel :is(div, section, form, fieldset, .panel, .panel-body, .panel-heading, .well, .row, [class*="col-"]):not(.k-button):not(.sidebar-tab-item):not(.k-item):not(.k-dropdown-wrap):not(.k-picker-wrap) {
+  background-color: transparent !important; border-color: var(--tinta-border) !important;
+}
+html[data-tinta-frame] #layout_slidePanel :is(p, span, div, li, td, b, strong, small) { color: inherit !important; }
+
+/* ---------- Üzenetek: műveletek, megerősítés, írás ---------- */
+.tinta-btn-primary { background: var(--tinta-accent) !important; color: var(--tinta-on-accent) !important; font-weight: 600; }
+.tinta-btn-primary:hover { filter: brightness(1.08); }
+.tinta-btn-primary.is-danger { background: var(--tinta-down) !important; color: #fff !important; }
+.tinta-pill.is-danger-soft { background: var(--tinta-down-bg); color: var(--tinta-down); }
+.tinta-pill[disabled] { opacity: .6; cursor: progress; }
+.tinta-msg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--tinta-border); }
+.tinta-toolbar .tinta-search { margin-left: auto; }
+.tinta-confirm { width: min(440px, calc(100vw - 32px)); }
+.tinta-confirm .tinta-dialog-body { padding: 24px; }
+.tinta-confirm-text { margin: 10px 0 0; color: var(--tinta-muted); white-space: pre-line; line-height: 1.5; }
+.tinta-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.tinta-compose { width: min(640px, calc(100vw - 32px)); }
+.tinta-compose-form { display: grid; gap: 14px; }
+.tinta-field { display: grid; gap: 6px; }
+.tinta-field-label { font-size: 13px; font-weight: 600; color: var(--tinta-muted); }
+.tinta-input {
+  width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 14px; font: inherit;
+  border: 1px solid var(--tinta-border); background: var(--tinta-bg); color: var(--tinta-text);
+}
+.tinta-input:focus-visible { outline: none; border-color: var(--tinta-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tinta-accent) 25%, transparent); }
+.tinta-textarea { resize: vertical; min-height: 160px; line-height: 1.5; }
+.tinta-form-error { margin: 0; min-height: 1.2em; color: var(--tinta-down); font-size: 14px; }
+
+/* A befogadó oldal (pl. az e-Ügyintézés) globális margó-nullázása ne vigye el a modális ablakot a sarokba. */
+.tinta-dialog { margin: auto !important; inset: 0 !important; position: fixed !important; height: fit-content !important; opacity: 1; }
+
+/* ---------- e-Ügyintézés 2: szövegek, űrlapok, lebegő listák, naptár, szerkesztő, menük (világos és sötét) ---------- */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main :is(h1, h2, h3, h4, h5, p, span, div, li, td, th, label, small, b, strong, .info, .labeled-text-value):not(.p-button-label):not(.p-tag):not(.p-badge) { color: var(--tinta-text); }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main :is(.inputLabel, label, .p-checkbox + label, small) { color: var(--tinta-muted) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main .card h2 { color: var(--tinta-text) !important; font-weight: 600 !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main [style*="color: red"], :root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main .p-error, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main .text-red-500 { color: var(--tinta-down) !important; }
+
+/* Mezők */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-inputtext, .p-select, p-select, .p-datepicker-input, .p-multiselect, .p-textarea, textarea, .p-inputnumber-input) {
+  background: var(--tinta-bg) !important; color: var(--tinta-text) !important; border: 1px solid var(--tinta-border) !important; border-radius: 12px !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] p-datepicker.p-datepicker, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-inputwrapper { background: transparent !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-select-label, .p-select-dropdown, .p-datepicker-dropdown, .p-datepicker-input-icon-container) { background: transparent !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-invalid, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .ng-invalid.ng-dirty :is(.p-inputtext, .p-select) { border-color: var(--tinta-down) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-checkbox-box { background: var(--tinta-bg) !important; border-color: var(--tinta-border) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-checkbox-checked .p-checkbox-box { background: var(--tinta-accent) !important; border-color: var(--tinta-accent) !important; }
+
+/* Szövegszerkesztő (Quill) */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.ql-toolbar, .ql-container) { background: var(--tinta-bg) !important; border-color: var(--tinta-border) !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-toolbar { border-radius: 12px 12px 0 0 !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-container { border-radius: 0 0 12px 12px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-editor { background: transparent !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-toolbar :is(.ql-stroke) { stroke: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-toolbar :is(.ql-fill) { fill: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-toolbar :is(.ql-picker, .ql-picker-label) { color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .ql-picker-options { background: var(--tinta-surface) !important; border-color: var(--tinta-border) !important; }
+
+/* Lebegő listák, naptár, felugró menük (a body végén jelennek meg) */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-select-overlay, .p-multiselect-overlay, .p-overlay, .p-popover, .p-menu, .p-tieredmenu, .p-datepicker-panel, .p-autocomplete-overlay, .p-contextmenu) {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 14px !important;
+  box-shadow: var(--tinta-shadow), 0 12px 32px rgba(0, 0, 0, .25) !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-select-list-container, .p-select-list, .p-menu-list, .p-datepicker-header, .p-datepicker-calendar-container, .p-datepicker-calendar, .p-datepicker-day-view) { background: transparent !important; color: var(--tinta-text) !important; border-color: var(--tinta-border) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-select-option, .p-multiselect-option, .p-menu-item-content, .p-menu-item-link, .p-tieredmenu-item-content) { color: var(--tinta-text) !important; background: transparent !important; border-radius: 8px; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-select-option, .p-multiselect-option, .p-menu-item-content):is(:hover, .p-focus, .p-select-option-selected) { background: var(--tinta-container) !important; color: var(--tinta-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-menu-item-content * { color: inherit !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-datepicker-day, .p-datepicker-weekday, .p-datepicker-select-month, .p-datepicker-select-year, .p-datepicker-title, .p-datepicker-calendar th, .p-datepicker-calendar td) { color: var(--tinta-text) !important; background: transparent !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datepicker-day:hover { background: var(--tinta-chip-bg) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-datepicker-day-selected, .p-datepicker-day.p-datepicker-day-selected) { background: var(--tinta-accent) !important; color: var(--tinta-on-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datepicker-today > .p-datepicker-day { box-shadow: 0 0 0 1.5px var(--tinta-accent) inset !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datepicker-other-month .p-datepicker-day { color: var(--tinta-muted) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-datepicker-prev-button, .p-datepicker-next-button) { background: var(--tinta-chip-bg) !important; color: var(--tinta-text) !important; border: 0 !important; }
+
+/* Táblázatsor kiemelés (egér alatt / kijelölve): ne legyen olvashatatlan zöld */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-tbody > tr:is(:hover, .p-datatable-row-selected, .p-highlight, [data-p-highlight="true"]),
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-tbody > tr:is(:hover, .p-datatable-row-selected, .p-highlight, [data-p-highlight="true"]) > td {
+  background: var(--tinta-container) !important; color: var(--tinta-text) !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-datatable-tbody > tr > td * { color: inherit !important; }
+
+/* Oldalmenü almenüje és a fiókmenü */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar :is(ul, li, .layout-submenu, .layout-menu ul ul) { background: transparent !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar ul ul { margin: 4px 0 4px 12px !important; border-left: 2px solid var(--tinta-border) !important; border-radius: 0 !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar :is(ul, .topbar-menu, .layout-topbar-menu, [class*="profile"] ul, .p-menu) {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 14px !important;
+  box-shadow: var(--tinta-shadow), 0 12px 32px rgba(0, 0, 0, .25) !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar :is(ul li, ul li a, ul li button) { background: transparent !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar ul li:hover { background: var(--tinta-container) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar ul::before, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar ul::after { border-bottom-color: var(--tinta-surface) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] p-select.p-select, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .p-select.p-inputwrapper { background: var(--tinta-bg) !important; }
+
+/* e-Ügyintézés: a rögzített felső sáv kapjon hátteret (görgetéskor ne csússzon alá a tartalom),
+   a lábléc legyen átlátszó (ne látszódjon sávként az oldalmenü alatt). */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-topbar {
+  background: color-mix(in srgb, var(--tinta-bg) 88%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--tinta-border) !important; z-index: 998 !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-footer { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+
+/* e-Ügyintézés 3: logó egér alatt, oldalsáv-rögzítő gomb, táblázat lábléce */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-logo a,
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-logo a:hover { background: transparent !important; box-shadow: none !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-logo a:focus-visible { outline: 2px solid var(--tinta-accent) !important; outline-offset: 4px; border-radius: 8px; }
+/* Rögzítő gomb: kitűzve = teli kék pötty, nincs kitűzve = üres karika; nagyobb, 32px-es találati terület. */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-anchor {
+  position: relative; width: 18px !important; height: 18px !important; border-radius: 50% !important; cursor: pointer;
+  background: transparent !important; border: 2px solid var(--tinta-muted) !important; box-shadow: none !important;
+  transition-property: background-color, border-color; transition-duration: .15s;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-anchor::after { content: ''; position: absolute; inset: -8px; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper-static .layout-sidebar .sidebar-anchor {
+  background: var(--tinta-accent) !important; border-color: var(--tinta-accent) !important; box-shadow: 0 0 0 3px var(--tinta-container) !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-anchor:hover { border-color: var(--tinta-accent) !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-anchor:focus-visible { outline: 2px solid var(--tinta-accent) !important; outline-offset: 3px; }
+/* Táblázat lábléce / összesítő sor */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] :is(.p-datatable-tfoot > tr > td, .p-datatable-footer, .p-datatable-tfoot, .p-datatable-summary, tfoot td) {
+  background: var(--tinta-chip-bg) !important; color: var(--tinta-text) !important; border-color: var(--tinta-border) !important;
+}
+/* Szerepválasztó fejléce (iskola neve, felhasználó) */
+:root[data-tinta-theme] #Belepes-Kezelo-Page-Header, :root[data-tinta-theme] .Page-Header {
+  background: transparent !important; color: var(--tinta-text) !important; box-shadow: none !important; border: 0 !important;
+}
+:root[data-tinta-theme] #Belepes-Kezelo-Page-Header * { color: var(--tinta-text) !important; background-color: transparent !important; }
+/* Keret mód: Kendo-rács váltakozó sorai és oszlopfejléc-linkjei */
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-grid tr, html[data-tinta-frame] :is(.main-wrapper, .k-window) tr.k-alt { background: transparent !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) tr.k-alt > td { background: var(--tinta-chip-bg) !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-grid-header .k-link, th .k-link, .k-header .k-link) { color: var(--tinta-text) !important; font-weight: 600; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-grid tr:hover > td { background: var(--tinta-container) !important; }
+
+/* Keret mód: a "Szűrés" fül állapota. A KRÉTA a fül feliratán jelöli: .right = panel összecsukva. */
+html[data-tinta-frame] .main-wrapper #searchPanelFul,
+html[data-tinta-frame] .main-wrapper #searchPanelFul * { cursor: pointer; }
+html[data-tinta-frame] .main-wrapper #searchPanelFul:has(span:not(.right)),
+html[data-tinta-frame] .main-wrapper #searchPanelFul:has(span:not(.right)) * { background: var(--tinta-container) !important; color: var(--tinta-accent) !important; font-weight: 600; }
+html[data-tinta-frame] .main-wrapper #searchPanelFul:hover, html[data-tinta-frame] .main-wrapper #searchPanelFul:hover * { filter: brightness(1.08); }
+
+/* Legördülők és dátumválasztók: a belső mező ne kapjon külön hátteret/keretet (fekete kocka a szélén). */
+html[data-tinta-frame] .main-wrapper :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap) :is(input, input.k-input, .k-input),
+html[data-tinta-frame] .k-window :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap) :is(input, input.k-input, .k-input) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap) .k-select {
+  background: transparent !important; border: 0 !important; border-left: 1px solid var(--tinta-border) !important; border-radius: 0 12px 12px 0 !important;
+}
+html[data-tinta-frame] :is(.main-wrapper, .k-window) input[type="checkbox"] { accent-color: var(--tinta-accent); width: 16px; height: 16px; }
+
+/* Táblázat: ha nem fér el, a rács maga görgethető oldalra (ne lógjon ki a kártyából). */
+html[data-tinta-frame] .main-wrapper .k-grid { max-width: 100%; }
+html[data-tinta-frame] .main-wrapper .k-grid :is(.k-grid-content, .k-grid-header-wrap) { overflow-x: auto !important; }
+html[data-tinta-frame] .main-wrapper .k-grid td { white-space: normal; }
+html[data-tinta-frame] .main-wrapper .k-grid td :is(.btn, .k-button) { white-space: nowrap; }
+
+/* Kendo-rács kijelölt / egér alatti sora (KRÉTA-zöld helyett Tinta-kék, olvasható szöveggel) — minden módban */
+html:is([data-tinta-frame], [data-tinta-shell])[data-tinta-theme] .k-grid tr:is(.k-state-selected, .k-state-hover, .k-state-focused, :hover),
+html:is([data-tinta-frame], [data-tinta-shell])[data-tinta-theme] .k-grid tr:is(.k-state-selected, .k-state-hover, .k-state-focused, :hover) > td {
+  background: var(--tinta-container) !important; background-image: none !important; color: var(--tinta-text) !important;
+}
+html[data-tinta-frame] .k-grid tr.k-state-selected > td,
+html[data-tinta-frame] .k-grid tr.k-state-selected:hover > td { background: var(--tinta-container) !important; color: var(--tinta-text) !important; }
+
+/* KRÉTA (Kendo) értesítések: Tinta-kártya, a típus színével (figyelmeztetés / hiba / siker / info) */
+:root[data-tinta-theme] .k-notification {
+  border: 0 !important; border-radius: 16px !important; padding: 12px 16px !important; font: 500 14px/1.45 'Outfit', system-ui, sans-serif !important;
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important;
+  box-shadow: var(--tinta-shadow), 0 12px 32px rgba(0, 0, 0, .22) !important; border-left: 4px solid var(--tinta-accent) !important;
+}
+:root[data-tinta-theme] .k-notification * { color: inherit !important; background: transparent !important; }
+:root[data-tinta-theme] .k-notification-warning { border-left-color: #E0A526 !important; }
+:root[data-tinta-theme] .k-notification-error { border-left-color: var(--tinta-down) !important; }
+:root[data-tinta-theme] .k-notification-success { border-left-color: var(--tinta-up) !important; }
+
+/* Keret mód, rács 2: a fejléc ugyanolyan széles legyen, mint a sorok (a KRÉTA 17px-t hagy a görgetősávnak) */
+html[data-tinta-frame] .main-wrapper .k-grid-header { padding-right: 0 !important; border: 0 !important; background: var(--tinta-chip-bg) !important; border-radius: 12px; }
+html[data-tinta-frame] .main-wrapper .k-grid-header-wrap { border: 0 !important; width: 100% !important; }
+html[data-tinta-frame] .main-wrapper .k-grid-header table, html[data-tinta-frame] .main-wrapper .k-grid-content table { width: 100% !important; }
+html[data-tinta-frame] .main-wrapper .k-grid-content { overflow-y: auto !important; height: auto !important; max-height: none !important; }
+html[data-tinta-frame] .main-wrapper .k-grid td, html[data-tinta-frame] .main-wrapper .k-grid th { padding: 10px 12px !important; vertical-align: middle !important; }
+/* Lapozó és a rács alsó vonala */
+html[data-tinta-frame] .main-wrapper :is(.k-pager-wrap, .k-grid-pager) { background: transparent !important; border: 0 !important; color: var(--tinta-muted) !important; }
+html[data-tinta-frame] .main-wrapper :is(.k-pager-info, .k-pager-wrap .k-label) { background: var(--tinta-chip-bg) !important; color: var(--tinta-muted) !important; border: 0 !important; border-radius: 999px !important; padding: 4px 12px !important; }
+html[data-tinta-frame] .main-wrapper .k-grid-norecords, html[data-tinta-frame] .main-wrapper .k-grid-content-expander { border: 0 !important; }
+/* Mezők: a belső rész és a lenyitó gomb ugyanolyan színű legyen */
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap),
+html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap) :is(input, .k-input, .k-select) { background-color: var(--tinta-bg) !important; }
+/* A böngésző saját elemei (pipa, görgetősáv, naptár) a témához igazodjanak */
+html[data-tinta-frame][data-tinta-mode="dark"], html[data-tinta-shell][data-tinta-mode="dark"] { color-scheme: dark; }
+html[data-tinta-frame][data-tinta-mode="light"], html[data-tinta-shell][data-tinta-mode="light"] { color-scheme: light; }
+html[data-tinta-frame] .main-wrapper .k-grid td :is(.btn, .k-button) { padding: 6px 14px !important; font-size: 13.5px !important; }
+html[data-tinta-frame] .main-wrapper .k-grid td:last-child { padding-right: 8px !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) input[type="checkbox"] {
+  appearance: auto !important; -webkit-appearance: checkbox !important; background: none !important; border: 0 !important; box-shadow: none !important;
+}
+/* Kendo álpipája (a label ::before-je rajzolja a négyzetet) */
+html[data-tinta-frame][data-tinta-theme] .k-checkbox-label::before,
+html[data-tinta-shell][data-tinta-theme] .k-checkbox-label::before {
+  background: var(--tinta-bg) !important; border: 1.5px solid var(--tinta-scroll-thumb) !important; border-radius: 5px !important; box-shadow: none !important;
+}
+html[data-tinta-frame][data-tinta-theme] .k-checkbox:checked + .k-checkbox-label::before,
+html[data-tinta-shell][data-tinta-theme] .k-checkbox:checked + .k-checkbox-label::before {
+  background: var(--tinta-accent) !important; border-color: var(--tinta-accent) !important; color: var(--tinta-on-accent) !important;
+}
+html[data-tinta-frame][data-tinta-theme] .k-checkbox:focus-visible + .k-checkbox-label::before { outline: 2px solid var(--tinta-accent); outline-offset: 2px; }
+
+/* Keret mód: térközök. A függőleges fülek 40px-es sávban állnak (abszolút), a kártya ne tapadjon hozzájuk. */
+html[data-tinta-frame] .main-wrapper .main-content { margin-left: 56px !important; }
+html[data-tinta-frame] #layout_slidePanel { padding: 24px !important; }
+html[data-tinta-frame] .main-wrapper #sidepanel_tabs .sidebar-tab-item { margin-left: 0 !important; }
+html[data-tinta-frame] .main-wrapper .sideSearchPanel { margin-right: 0 !important; padding-right: 20px !important; border-right: 1px solid var(--tinta-border) !important; }
+html[data-tinta-frame] .main-wrapper .sideSearchPanel :is(.k-button, .btn) { margin-bottom: 12px !important; }
+html[data-tinta-frame] .main-wrapper .sideSearchPanel label { display: inline-block; margin: 10px 0 4px !important; }
+html[data-tinta-frame] .main-wrapper .sideSearchPanel ~ * .k-grid, html[data-tinta-frame] .main-wrapper .k-grid { margin-top: 4px !important; }
+
+/* e-Ügyintézés térközök: a lebegő oldalsáv (12px margóval, 240 széles) ne lógjon rá a tartalomra. */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper-static .layout-main { margin-left: 268px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper-static .layout-topbar { left: 268px !important; padding-left: 24px !important; }
+/* Csak oldalt és alul: a felső belső margót a KRÉTA a rögzített felső sáv magasságára állítja, azt nem bántjuk. */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main > div:first-child, :root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-content { padding-left: 0 !important; padding-right: 24px !important; padding-bottom: 24px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-main .card { padding: 24px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-footer { padding-left: 0 !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper-static .layout-topbar { right: 0 !important; width: auto !important; }
+/* Rögzítés nélkül a KRÉTA oldalsávja balra kicsúszik (-180px), 60px látszik belőle; egér alatt kinyílik a tartalom fölé. */
+/* Kitűzés nélkül az oldalsáv a képernyő széléhez simul (nem lebeg): a lebegő 12px-es résben az egér
+   bezárást indítana, a bezáródó sáv viszont visszacsúszik az egér alá -> ugrálás. Így nincs ilyen rés. */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper:not(.layout-wrapper-static) .layout-sidebar {
+  margin: 0 !important; height: 100vh !important; border-radius: 0 24px 24px 0 !important;
+}
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper:not(.layout-wrapper-static) .layout-main { margin-left: 76px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper:not(.layout-wrapper-static) .layout-topbar { left: 76px !important; right: 0 !important; width: auto !important; padding-left: 24px !important; }
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-wrapper:not(.layout-wrapper-static) .layout-sidebar:hover { box-shadow: var(--tinta-shadow), 0 16px 48px rgba(0, 0, 0, .3) !important; }
+
+/* Intézménykereső / belépőoldal: Bootstrap legördülő (találati lista) */
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .dropdown-menu {
+  background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 14px !important;
+  padding: 6px !important; box-shadow: var(--tinta-shadow), 0 12px 32px rgba(0, 0, 0, .25) !important;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .dropdown-item {
+  color: var(--tinta-text) !important; border-radius: 10px !important; padding: 10px 12px !important; white-space: normal !important;
+}
+:root[data-tinta-theme]:is([data-tinta-site="idp"], [data-tinta-site="intezmenykereso"]) .dropdown-item:is(:hover, :focus, .active) {
+  background: var(--tinta-container) !important; color: var(--tinta-accent) !important;
+}
+
+/* e-Ügyintézés: Tinta-arculat az oldalsáv fejlécében (a logót a brand.js cseréli) */
+:root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-logo img.tinta-brand-logo {
+  filter: none !important; width: 36px !important; height: 36px !important; border-radius: 10px; margin-left: 12px;
+}

@@ -1,0 +1,25 @@
+{
+ "Data": [
+  {
+   "TantargyNev": "Matematika",
+   "Atlag": 3.67,
+   "OsztalyAtlag": 3.9,
+   "Szeptember": "<span class='jegy' data-tanuloertekelesid='1' data-datum='2026.09.15.' data-suly='100%' data-tipusmod='Írásbeli dolgozat' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>4</span><span class='jegy' data-tanuloertekelesid='2' data-datum='2026.09.22.' data-suly='200%' data-tipusmod='T&#233;mazáró' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>2</span>",
+   "Oktober": "<span class='jegy' data-tanuloertekelesid='3' data-datum='2026.10.03.' data-suly='100' data-tipusmod='Szóbeli felelet' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>5</span>",
+   "November": "",
+   "I": "<span class='jegy' data-tanuloertekelesid='4' data-datum='2027.01.20.' data-suly='100%' data-tipusmod='Félévi értékelés' data-ertekelestema='Téma: Félévi' data-ertekelonyomtatasinev='Kitalált Tanár'>4</span>"
+  },
+  {
+   "TantargyNev": "Magatartás/Szorgalom",
+   "Szeptember": "<span class='jegy' data-tanuloertekelesid='9' data-datum='2026.09.30.' data-suly='100%' data-tipusmod='Magatartás' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>5</span>"
+  },
+  {
+   "TantargyNev": "&#201;nek-zene &lt;b&gt;",
+   "Atlag": 5,
+   "OsztalyAtlag": null,
+   "Szeptember": "<span class='jegy' data-tanuloertekelesid='5' data-datum='2026.09.10.' data-suly='100%' data-tipusmod='Órai munka' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>-</span><span class='jegy' data-tanuloertekelesid='6' data-datum='2026.09.11.' data-suly='100%' data-tipusmod='Százalékos' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>75%</span><span class='jegy' data-tanuloertekelesid='7' data-datum='2026.09.12.' data-suly='' data-tipusmod='Órai munka' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>5</span>",
+   "II": "<span class='jegy' data-tanuloertekelesid='8' data-datum='2027.06.15.' data-suly='100%' data-tipusmod='Évvégi értékelés' data-ertekelestema='Téma: Gyakorlás' data-ertekelonyomtatasinev='Kitalált Tanár'>5</span>"
+  }
+ ],
+ "Total": 3
+}

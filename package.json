@@ -1,0 +1,5 @@
+{
+  "name": "tinta-bovitmeny",
+  "private": true,
+  "scripts": { "test": "node --test test/" }
+}

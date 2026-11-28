@@ -1,0 +1,22 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>KRÉTA utánzat – Osztályzatok</title><link rel="stylesheet" href="../../src/theme/tokens.css"><link rel="stylesheet" href="../../src/theme/kreta.css"><link rel="stylesheet" href="../../src/shell/shell.css"><link rel="stylesheet" href="../../src/page/grades.css"><style>@font-face{font-family:Outfit;font-weight:400;src:url(../../fonts/Outfit-Regular.ttf)}@font-face{font-family:Outfit;font-weight:500;src:url(../../fonts/Outfit-Medium.ttf)}@font-face{font-family:Outfit;font-weight:600;src:url(../../fonts/Outfit-SemiBold.ttf)}</style><style>h2{background-color:#fff;color:#036eb6;font:bold 11px Verdana;border-bottom:1px solid #bbb} a{color:#036eb6} a:hover{color:red}</style></head><body>
+<div id="layout_navbar_home"><h3><span id="layout_organizationName" class="IntezmenyNev">999999 - Kitalált Gimnázium és Technikum</span></h3><div class="selectTanev">2026/2027</div></div>
+<div id="layout_userMenu"><p class="headeruserNameSpan">Teszt Elek</p><p id="usermenu_timer" class="usermenu_timer">44:59</p>
+<a href="javascript:void(0);" onclick="window.__loggedOut=1; /* MasterLayout.LogOut() */ return false;"><span>Kijelentkezés</span></a></div>
+<ul id="Menu_Menu"><li><a href="/Orarend/InformaciokOrarend">Órarend</a></li><li><a href="/TanuloErtekeles/Osztalyzatok">Osztályzatok</a></li>
+<li><a href="/Hianyzas/InformaciokIgazolasok">Igazolások</a></li><li><a href="/TanuloErtekeles/InformaciokFeljegyzesek">Feljegyzések</a></li>
+<li><a href="/Tanulo/TanuloBejelentettSzamonkeresek">Bejelentett számonkérések</a></li><li><a href="/Tanulo/Kerdoiv">Kérdőívek</a></li></ul><p>(eredeti KRÉTA)</p><script>
+const LIST=[{"azonosito":1,"uzenetFeladoNev":"Minta Anna (tanár)","uzenetKuldesDatum":"2026-11-24T17:30:00","uzenetTargy":"Szerdai konzultáció","isElolvasva":false},{"azonosito":2,"uzenetFeladoNev":"Teszt Béla (tanár)","uzenetKuldesDatum":"2026-11-15T22:46:00","uzenetTargy":"Érettségi tételek","isElolvasva":true,"hasCsatolmany":true}];
+const TRASH=[{"azonosito":3,"uzenetFeladoNev":"KRÉTA (Rendszer)","uzenetKuldesDatum":"2026-10-01T08:00:00","uzenetTargy":"Régi értesítés","isElolvasva":true}];
+const DETAIL={"uzenet":{"feladoNev":"Teszt Béla","feladoTitulus":"tanár","kuldesDatum":"2026-11-15T22:46:00","targy":"Érettségi tételek","szoveg":"<p>Kedves Diákok!</p><p>Csatolva a tételek.</p>","csatolmanyok":[{"fajlNev":"tetelek.pdf"}]}};
+window.__posts=[];
+window.__allowSend = new URLSearchParams(location.search).has('kuldhet');
+window.fetch=async(u,o={})=>{u=String(u);await new Promise(r=>setTimeout(r,80));
+ if(o.method==='POST'){window.__posts.push({u,body:o.body});return{ok:true,status:200,text:async()=>''};}
+ const J=(x)=>({ok:true,status:200,json:async()=>x});
+ if(u.includes('/beerkezett'))return J(LIST); if(u.includes('/torolt'))return J(TRASH); if(u.includes('/elkuldott'))return J([]);
+ if(u.includes('cimezhetotipusok'))return J(window.__allowSend?[{kod:'TANAR'}]:[]);
+ if(u.includes('cimzetttipusok'))return J([{azonosito:1,kod:'TANAR',rovidNev:'Tanár',nev:'Tanár',leiras:'Tanár'}]);
+ if(u.includes('alkalmazottak/tanar'))return J([{kretaAzonosito:5,nev:'Teszt Béla'},{kretaAzonosito:6,nev:'Minta Anna'}]);
+ if(/postaladaelemek\/\d+/.test(u))return J(DETAIL);
+ return{ok:false,status:404,json:async()=>null};};
+</script><script src="../../src/theme/apply.js"></script><script src="../../src/core/ns.js"></script><script src="../../src/core/settings.js"></script><script src="../../src/ui/dom.js"></script><script src="../../src/shell/util.js"></script><script src="../../src/core/parse.js"></script><script src="../../src/core/fetch.js"></script><script src="../../src/core/web-parse.js"></script><script src="../../src/shell/shell.js"></script><script src="../../src/pages/messages.js"></script></body></html>

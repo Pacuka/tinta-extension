@@ -1,0 +1,98 @@
+/* A Tinta-téma ráhúzása a KRÉTA weboldalára. Csak színt, betűt és lekerekítést
+   változtat, a szerkezethez nem nyúl. Kobalt és Üveg esetén él; a "sima" csak a betűt cseréli.
+   Csak VILÁGOS módban: a KRÉTA sok helyen beégetett színeket használ, ezért sötétben
+   olvashatatlan lett (élő próba, 2026-11-28). Sötét módban csak a Tinta saját elemei
+   (címke, panel) sötétek, a KRÉTA oldala marad az eredeti. */
+
+:root[data-tinta-theme] body,
+:root[data-tinta-theme] input,
+:root[data-tinta-theme] button,
+:root[data-tinta-theme] select,
+:root[data-tinta-theme] textarea {
+  font-family: 'Outfit', system-ui, sans-serif !important;
+}
+
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] body {
+  background: var(--tinta-bg) !important;
+  color: var(--tinta-text) !important;
+}
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] body {
+  background: var(--tinta-page-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--tinta-text) !important;
+}
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] a:not(#tinta-app *),
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] a:not(#tinta-app *) { color: var(--tinta-accent) !important; }
+
+/* Kendo-rácsok és -ablakok (a KRÉTA web ezeket használja) */
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid,
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-window,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-window {
+  background: var(--tinta-surface) !important;
+  color: var(--tinta-text) !important;
+  border: 1px solid var(--tinta-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-window {
+  -webkit-backdrop-filter: var(--tinta-blur);
+  backdrop-filter: var(--tinta-blur);
+}
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid-header,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid-header,
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid th,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid th,
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid .k-header,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid .k-header {
+  background: var(--tinta-chip-bg) !important;
+  color: var(--tinta-text) !important;
+  border-color: var(--tinta-border) !important;
+  font-weight: 600 !important;
+}
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid td,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid td,
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid tr,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid tr {
+  background: transparent !important;
+  color: var(--tinta-text) !important;
+  border-color: var(--tinta-border) !important;
+}
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-grid tr:hover td,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-grid tr:hover td { background: var(--tinta-chip-bg) !important; }
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-button,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-button,
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .btn,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .btn {
+  border-radius: 999px !important;
+}
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-button.k-primary,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-button.k-primary,
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .btn-primary,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .btn-primary {
+  background: var(--tinta-accent) !important;
+  border-color: var(--tinta-accent) !important;
+  color: var(--tinta-on-accent) !important;
+}
+
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] input[type="text"],
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] input[type="text"],
+:root[data-tinta-theme="kobalt"][data-tinta-mode="light"] .k-textbox,
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .k-textbox {
+  background: var(--tinta-surface) !important;
+  color: var(--tinta-text) !important;
+  border-color: var(--tinta-border) !important;
+  border-radius: 10px !important;
+}
+
+/* A Tinta panelje Üvegben is homályosít. */
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] .tinta-goal-panel {
+  -webkit-backdrop-filter: var(--tinta-blur);
+  backdrop-filter: var(--tinta-blur);
+}
