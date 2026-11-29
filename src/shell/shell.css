@@ -1100,3 +1100,8 @@ html[data-tinta-frame] .main-wrapper .sideSearchPanel ~ * .k-grid, html[data-tin
   /* Jegyek: a tárgy neve kapja a helyet; a jegykörök a lenyitott tárgyban látszanak */
   .tinta-subject .tinta-dots { display: none; }
 }
+/* KRÉTA csíkozott sorai (pl. Szakképzési ösztöndíj ablak): a páros sor világos hátteret kapott,
+   rajta a sötét téma világos szövege nem látszott (bankszámlaszám). */
+:root[data-tinta-theme] .row-even { background: var(--tinta-chip-bg) !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme] .row-odd { background: transparent !important; color: var(--tinta-text) !important; }
+:root[data-tinta-theme] :is(.row-even, .row-odd) * { color: inherit; }
