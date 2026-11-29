@@ -11,6 +11,13 @@ html[data-tinta-shell="on"] body {
 html[data-tinta-shell="on"][data-tinta-theme="uveg"] body {
   background: var(--tinta-page-bg) !important; background-attachment: fixed !important;
 }
+/* A KRÉTA a html-nek saját világos hátteret ad, a body pedig csak egy képernyő magas:
+   lejjebb görgetve (főleg telefonon) kilátszott a világos háttér. */
+html[data-tinta-shell="on"], html[data-tinta-frame] { background: var(--tinta-bg) !important; }
+html[data-tinta-shell="on"][data-tinta-theme="uveg"], html[data-tinta-frame][data-tinta-theme="uveg"] {
+  background: var(--tinta-page-bg) !important; background-attachment: fixed !important;
+}
+html[data-tinta-shell="on"] body, html[data-tinta-frame] body { height: auto !important; min-height: 100% !important; }
 html[data-tinta-shell="on"] .k-window { z-index: 2147483100 !important; }
 
 /* Betöltőképernyő, amíg a Tinta-felület összeáll (az eredeti oldal nem villan fel). */
