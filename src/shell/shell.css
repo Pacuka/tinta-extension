@@ -167,7 +167,7 @@ a.tinta-row:hover { background: var(--tinta-chip-bg); }
 .tinta-news-title { font-size: 17px; font-weight: 600; }
 .tinta-news-text { margin-top: 8px !important; white-space: pre-line; color: var(--tinta-text); font-size: 14.5px; line-height: 1.55; }
 .tinta-news-author { margin-top: 10px !important; color: var(--tinta-muted); font-size: 13px; }
-@media (max-width: 1100px) { .tinta-home { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .tinta-home { grid-template-columns: minmax(0, 1fr); } }
 
 /* Jegyek oldal */
 .tinta-summary { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 14px; }
@@ -290,7 +290,7 @@ a.tinta-row:hover { background: var(--tinta-chip-bg); }
 .tinta-hw-text.is-clamped { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (max-width: 1100px) {
-  .tinta-week { grid-template-columns: 1fr; }
+  .tinta-week { grid-template-columns: minmax(0, 1fr); }
   .tinta-summary-4 { grid-template-columns: 1fr 1fr; }
 }
 
@@ -329,7 +329,7 @@ a.tinta-row:hover { background: var(--tinta-chip-bg); }
 .tinta-msg-previews { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .tinta-msg-previews:empty { display: none; }
 .tinta-msg-img { max-width: 100%; height: auto; border-radius: 14px; box-shadow: var(--tinta-shadow); }
-@media (max-width: 1000px) { .tinta-msg-layout { grid-template-columns: 1fr; } .tinta-msg-reader { position: static; } .tinta-search { min-width: 0; width: 100%; } }
+@media (max-width: 1000px) { .tinta-msg-layout { grid-template-columns: minmax(0, 1fr); } .tinta-msg-reader { position: static; } .tinta-search { min-width: 0; width: 100%; } }
 
 /* ===================================================================
    Kinézet 2 (2026-11-28): közelebb a Tinta apphoz.
@@ -485,7 +485,7 @@ a.tinta-home-avg:focus-visible { outline: 2px solid var(--tinta-accent); outline
 .tinta-today-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-items: center; }
 .tinta-today-tags .tinta-tag { font-size: 11px; padding: 2px 7px; }
 .tinta-home-col > section + section { margin-top: 26px; }
-@media (max-width: 1100px) { .tinta-home-top { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .tinta-home-top { grid-template-columns: minmax(0, 1fr); } }
 .tinta-next-after { margin-top: 6px !important; padding-top: 10px; border-top: 1px solid var(--tinta-border); font-size: 14px; color: var(--tinta-muted); }
 
 /* ---------- Órarend: kattintható óra + felugró ablak (2026-11-28) ---------- */
@@ -1034,4 +1034,62 @@ html[data-tinta-frame] .main-wrapper .sideSearchPanel ~ * .k-grid, html[data-tin
 /* e-Ügyintézés: Tinta-arculat az oldalsáv fejlécében (a logót a brand.js cseréli) */
 :root[data-tinta-theme][data-tinta-site="eugyintezes"] .layout-sidebar .sidebar-logo img.tinta-brand-logo {
   filter: none !important; width: 36px !important; height: 36px !important; border-radius: 10px; margin-left: 12px;
+}
+
+/* ---------- Telefon: a tartalom teljes szélességben, a menü alul lebegő ikonsáv (mint az appban) ----------
+   A fájl végén áll, hogy a fenti (asztali) szabályok ne írják felül. */
+@media (max-width: 900px) {
+  #tinta-app { grid-template-columns: minmax(0, 1fr); }
+  #tinta-app .tinta-side {
+    position: fixed; z-index: 50; left: 10px; right: 10px; top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: auto; margin: 0; padding: 6px; border: 0; border-radius: 26px;
+    flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 0;
+    background: var(--tinta-surface); box-shadow: var(--tinta-shadow), 0 8px 28px rgba(0, 0, 0, .22);
+  }
+  #tinta-app .tinta-brand { display: none; }
+  #tinta-app .tinta-nav { display: flex; flex: 1; justify-content: space-around; gap: 0; }
+  #tinta-app .tinta-nav > li { flex: 1; display: flex; justify-content: center; position: relative; }
+  #tinta-app .tinta-nav-item {
+    justify-content: center; width: 44px; height: 44px; min-width: 44px; padding: 0; gap: 0;
+  }
+  #tinta-app .tinta-nav-item span { display: none; }
+  /* Több: felfelé nyíló lista a sáv fölött */
+  #tinta-app .tinta-more { position: static; }
+  #tinta-app .tinta-more-list {
+    position: fixed; left: 10px; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    max-height: 60vh; overflow: auto; padding: 8px; border-radius: 20px;
+    background: var(--tinta-surface); box-shadow: var(--tinta-shadow), 0 8px 28px rgba(0, 0, 0, .22);
+  }
+  #tinta-app .tinta-more-list a { padding: 12px 14px; font-size: 15px; }
+  /* Kijelentkezés: csak ikon a sáv végén; az időzítő a sávon nem fér el */
+  #tinta-app .tinta-side-foot { margin: 0; padding: 0 0 0 4px; border: 0; display: flex; gap: 0; }
+  #tinta-app .tinta-side-foot .tinta-timer { display: none; }
+  #tinta-app .tinta-logout { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 0; }
+  .tinta-main { padding: 16px 14px calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .tinta-top { flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .tinta-top-right { align-items: flex-start; text-align: left; }
+  .tinta-title { font-size: 26px; }
+  .tinta-grid { grid-template-columns: minmax(0, 1fr); }
+  .tinta-grades-top { grid-template-columns: minmax(0, 1fr); }
+  /* Keret mód (KRÉTA-tartalom Tinta-menüvel): a tartalom ne csússzon a sáv alá */
+  #tinta-app.tinta-frame { position: static; width: auto; height: auto; }
+  html[data-tinta-frame] .page-wrapper { margin: 0 !important; padding-bottom: 96px !important; }
+}
+/* Hosszú, nem törhető szöveg (pl. óra témája) ne tolja ki a kártyákat a képernyőből. */
+@media (max-width: 900px) {
+  .tinta-content, .tinta-content > *, .tinta-home-col, .tinta-card { min-width: 0; max-width: 100%; }
+  .tinta-section-head, .tinta-section-title { flex-wrap: wrap; }
+}
+/* Üzenetsor: a hosszú tárgy ellipszissel vágódjon, ne szélesítse az oldalt (telefonon a sáv lelógott). */
+.tinta-msg-row { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  html[data-tinta-shell] body, #tinta-app .tinta-main { overflow-x: clip; }
+  /* Mulasztások: a számok ne törjenek két sorba a keskeny kártyákon */
+  .tinta-summary-4 .tinta-stat { min-height: 76px; padding: 12px 14px; }
+  .tinta-summary-4 .tinta-stat-value { font-size: 20px; white-space: nowrap; }
+}
+@media (max-width: 560px) {
+  /* Jegyek: a tárgy neve kapja a helyet; a jegykörök a lenyitott tárgyban látszanak */
+  .tinta-subject .tinta-dots { display: none; }
 }

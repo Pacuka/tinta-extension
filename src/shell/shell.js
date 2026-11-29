@@ -172,6 +172,22 @@
   /** A betöltőképernyő levétele: ha nincs Tinta-felület, az eredeti oldal látszik. */
   const releasePending = () => document.documentElement.removeAttribute('data-tinta-pending');
 
+  /**
+   * A KRÉTA oldalain nincs viewport meta, ezért telefonon a böngésző 980 px-es asztali
+   * oldalként rajzolja ki őket, és a Tinta keskeny elrendezése sosem kapcsolna be.
+   * Csak a Tinta-felületen állítjuk be (az eredeti KRÉTA-oldalak maradnak, ahogy vannak).
+   */
+  function mobileViewport() {
+    const want = 'width=device-width, initial-scale=1, viewport-fit=cover';
+    let meta = document.querySelector('meta[name="viewport"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'viewport';
+      (document.head || document.documentElement).append(meta);
+    }
+    if (meta.content !== want) meta.content = want;
+  }
+
   async function startShell({ page, title, render }) {
     try {
       const ok = await mountShell({ page, title, render });
@@ -203,6 +219,7 @@
       const ok = await render(content, header);
       if (!ok) return false;
       document.body.append(app);
+      mobileViewport();
       document.documentElement.setAttribute('data-tinta-shell', 'on');
       releasePending();
       window.scrollTo(0, 0);
@@ -235,6 +252,7 @@
       app.id = 'tinta-app';
       app.append(buildSidebar('more', header));
       document.body.append(app);
+      mobileViewport();
       root.setAttribute('data-tinta-frame', 'on');
       watchOriginal(() => fillHeader(app, 'keret'));
       return true;
