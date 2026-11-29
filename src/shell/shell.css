@@ -1106,10 +1106,20 @@ html[data-tinta-frame] .main-wrapper .sideSearchPanel ~ * .k-grid, html[data-tin
 :root[data-tinta-theme] .row-odd { background: transparent !important; color: var(--tinta-text) !important; }
 :root[data-tinta-theme] :is(.row-even, .row-odd) * { color: inherit; }
 /* KRÉTA-ablakok bezáró gombja: a Kendo-ikon képe nem jelent meg (üres volt), saját X a téma színével. */
-:root[data-tinta-theme] .k-window .k-window-action { display: inline-grid !important; place-items: center; width: 36px !important; height: 36px !important; border-radius: 50% !important; opacity: 1 !important; }
+:root[data-tinta-theme] .k-window .k-window-action {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important;
+  width: 36px !important; height: 36px !important; padding: 0 !important; margin: 0 !important; border: 0 !important;
+  line-height: 0 !important; border-radius: 50% !important; opacity: 1 !important;
+}
+:root[data-tinta-theme] .k-window .k-window-actions {
+  position: absolute !important; top: 50% !important; right: 12px !important; bottom: auto !important;
+  transform: translateY(-50%); margin: 0 !important; padding: 0 !important; display: flex !important; gap: 4px;
+}
+:root[data-tinta-theme] .k-window .k-window-titlebar { position: relative !important; box-sizing: border-box !important; padding-right: 60px !important; }
 :root[data-tinta-theme] .k-window .k-window-action:hover { background: var(--tinta-chip-bg) !important; }
 :root[data-tinta-theme] .k-window .k-i-close {
-  width: 18px !important; height: 18px !important; background: currentColor !important; color: var(--tinta-text) !important;
+  display: block !important; flex: none; width: 18px !important; height: 18px !important; margin: 0 !important; padding: 0 !important; vertical-align: top !important;
+  background: currentColor !important; color: var(--tinta-text) !important;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
   text-indent: -9999px; overflow: hidden;
