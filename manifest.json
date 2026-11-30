@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tinta",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "description": "A KRÉTA weboldala Tinta-felülettel: jegyhatás, célátlag-tervező, órarend, üzenetek. Nincs saját szerver, nincs analitika.",
   "icons": {
     "16": "icons/tinta-16.png",

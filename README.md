@@ -1,6 +1,6 @@
 # Tinta böngészőbővítmény
 
-A [Tinta](https://tinta.pacuka.hu) a KRÉTA weboldalán, Chrome-ban és Firefoxban.
+A [Tinta](https://tinta.pacuka.hu) a KRÉTA weboldalán, Chrome-ban és Firefoxban, telefonos Firefoxban is.
 
 > Nem hivatalos bővítmény, nem áll kapcsolatban az e-KRÉTA fejlesztőjével és üzemeltetőjével
 > (Educational Development Informatikai Zrt.). Az „e-KRÉTA” név a tulajdonosáé. Mindenki a saját
@@ -43,6 +43,12 @@ oldalon nyomd meg a frissítés gombot.
 
 **Firefox:** kattints a kiadásnál lévő `.xpi` fájlra, és a Firefox telepíti. A frissítéseket
 utána magától letölti.
+
+**Firefox Androidon:** a linkre koppintva a telefonos Firefox nem telepíti, ezért:
+1. Töltsd le a `.xpi` fájlt a telefonra.
+2. Firefoxban: *Beállítások → Firefox névjegye*, és koppints ötször a Firefox logójára.
+3. Lépj vissza a Beállításokba: megjelent egy új menüpont, *Kiegészítő telepítése fájlból*
+   (angolul *Install extension from file*). Válaszd ki a letöltött `.xpi`-t.
 
 ## Adatvédelem
 
