@@ -214,21 +214,44 @@
       if (i >= 5 && !items.length) continue; // hétvége csak ha van rajta valami
       days.push({ d, iso, items, name: DAY_NAMES[i] });
     }
+    // Same lesson number = same row on every day (subgrid), so a taller card
+    // (long title, Dolgozat tag) no longer pushes the later lessons down.
+    const slotOf = (l, i) => l.lessonNo ?? i + 1;
+    const nos = days.flatMap((day) => day.items.filter((l) => !l.allDay).map(slotOf));
+    const first = nos.length ? Math.min(...nos) : 1;
+    const rows = nos.length ? Math.max(...nos) - first + 1 : 1;
     const grid = T.el('div', 'tinta-week');
     grid.style.setProperty('--days', days.length);
+    grid.style.setProperty('--rows', rows);
     for (const day of days) {
       const col = T.el('section', 'tinta-day' + (day.iso === T.isoDate(now) ? ' is-today' : ''));
       const head = T.el('header', 'tinta-day-head');
       head.append(T.el('span', 'tinta-day-name', day.name), T.el('span', 'tinta-day-date', String(day.d.getDate())));
       head.title = T.longDate(day.d);
+      head.style.setProperty('--r', 1);
       col.append(head);
-      for (const s of day.items.filter((l) => l.allDay)) {
-        const b = T.el('div', 'tinta-day-banner', s.subject);
-        col.append(b);
-      }
+      const banners = T.el('div', 'tinta-day-banners');
+      banners.style.setProperty('--r', 2);
+      for (const s of day.items.filter((l) => l.allDay)) banners.append(T.el('div', 'tinta-day-banner', s.subject));
+      col.append(banners);
       const lessonsOfDay = day.items.filter((l) => !l.allDay);
-      if (!lessonsOfDay.length && !day.items.length) col.append(T.el('p', 'tinta-empty', 'Nincs óra'));
-      lessonsOfDay.forEach((l, i) => col.append(lessonCard(l, l.lessonNo ?? i + 1, now)));
+      if (!lessonsOfDay.length && !day.items.length) {
+        const empty = T.el('p', 'tinta-empty', 'Nincs óra');
+        empty.style.setProperty('--r', 3);
+        col.append(empty);
+      }
+      // Two groups can have a lesson in the same period: they share one cell.
+      const cells = new Map();
+      lessonsOfDay.forEach((l, i) => {
+        const no = slotOf(l, i);
+        if (!cells.has(no)) {
+          const cell = T.el('div', 'tinta-slot');
+          cell.style.setProperty('--r', no - first + 3);
+          cells.set(no, cell);
+          col.append(cell);
+        }
+        cells.get(no).append(lessonCard(l, no, now));
+      });
       grid.append(col);
     }
     box.append(grid);
