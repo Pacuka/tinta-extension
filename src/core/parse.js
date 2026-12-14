@@ -24,8 +24,10 @@
     return m ? decode(m[1] ?? m[2]) : '';
   }
 
+  // A KRÉTA web így küldi: "Súly: 200%". Az első számot vesszük ki belőle.
   function toWeight(s) {
-    const n = parseFloat(String(s).replace('%', '').replace(',', '.'));
+    const m = String(s ?? '').replace(',', '.').match(/\d+(?:\.\d+)?/);
+    const n = m ? parseFloat(m[0]) : NaN;
     return Number.isFinite(n) ? n : 100;
   }
 
