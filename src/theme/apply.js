@@ -8,7 +8,7 @@
   // ezekhez nem nyúlunk (a téma ott olvashatatlanná tette a gombokat, élő próba 2026-11-28).
   if (/^(www\.)?e-kreta\.hu$|^tudasbazis\./.test(location.hostname)) return;
   const api = globalThis.chrome || globalThis.browser;
-  const DEFAULTS = { theme: 'kobalt', mode: 'auto' };
+  const DEFAULTS = { theme: 'kobalt', mode: 'auto', ui: 'tinta' };
   const dark = matchMedia('(prefers-color-scheme: dark)');
   let current = { ...DEFAULTS };
 
@@ -25,8 +25,9 @@
   }
 
   function apply() {
-    const { theme, mode } = current;
-    if (theme === 'off') {
+    const { theme, mode, ui } = current;
+    // Eredeti KRÉTA = a KRÉTA érintetlenül (se téma, se betűcsere).
+    if (theme === 'off' || ui !== 'tinta') {
       delete root.dataset.tintaTheme;
       delete root.dataset.tintaMode;
       return;
@@ -78,7 +79,7 @@
 
   apply(); // azonnal az alapértelmezettel, hogy ne villanjon
   try {
-    api.storage.local.get({ ...DEFAULTS, ui: 'tinta' }, (v) => {
+    api.storage.local.get(DEFAULTS, (v) => {
       current = { ...DEFAULTS, ...v };
       if (v.ui !== 'tinta' || v.theme === 'off') { release(); root.removeAttribute('data-tinta-frame'); }
       apply();
@@ -90,7 +91,7 @@
       const off = (c) => c && (c.oldValue === 'off') !== (c.newValue === 'off');
       if (changes.ui || off(changes.theme)) {
         try { sessionStorage.removeItem('tinta-eredeti'); } catch (_) {}
-        location.reload();
+        if (window === top) location.reload(); // a beágyazott keretek a lappal együtt töltődnek újra
         return;
       }
       for (const k of Object.keys(DEFAULTS)) if (changes[k]) current[k] = changes[k].newValue;

@@ -1144,9 +1144,9 @@ html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.popover, .k-tooltip:no
   box-shadow: var(--tinta-shadow) !important;
   opacity: 1 !important;
 }
-html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.popover, .k-tooltip:not(.k-tooltip-validation), .qtip) * {
+html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.popover, .k-tooltip:not(.k-tooltip-validation), .qtip) :is(p, span, div, b, strong, em, h3, .popover-header, .popover-body, .popover-title, .popover-content) {
   color: var(--tinta-text) !important;
-  background: transparent !important;
+  background-color: transparent !important;
 }
 html:is([data-tinta-frame], [data-tinta-shell="on"]) .popover > .arrow::after,
 html:is([data-tinta-frame], [data-tinta-shell="on"]) .popover .popover-arrow::after { border-top-color: var(--tinta-surface) !important; }
@@ -1155,9 +1155,4 @@ html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.kretaLabelTooltipText,
   background: var(--tinta-surface) !important;
   color: var(--tinta-text) !important;
   opacity: 1 !important;
-}
-html:is([data-tinta-frame], [data-tinta-shell="on"]) :has(> .kretaLabelTooltipText) {
-  border: 1px solid var(--tinta-border) !important;
-  border-radius: 12px !important;
-  box-shadow: var(--tinta-shadow) !important;
 }

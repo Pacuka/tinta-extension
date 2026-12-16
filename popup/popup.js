@@ -20,8 +20,8 @@
   });
   load().then((v) => {
     current = { ...DEFAULTS, ...v };
-    // Régi választások: a "Sima" a Tinta-felületen ugyanaz volt, mint a Kobalt,
-    // a "Kikapcsolva" pedig ugyanaz, mint az Eredeti KRÉTA.
+    // Régi választások: a "Sima" a Tinta-felületen ugyanaz volt, mint a Kobalt;
+    // a "Kikapcsolva" (érintetlen KRÉTA) most az Eredeti KRÉTA felület.
     const fix = {};
     if (current.theme === 'sima') fix.theme = 'kobalt';
     if (current.theme === 'off') { fix.theme = 'kobalt'; fix.ui = 'kreta'; }
