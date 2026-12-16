@@ -58,7 +58,7 @@ küld semmit, analitika és reklám sincs benne. Részletek: [PRIVACY.md](PRIVAC
 ## Köszönet
 
 A bővítmény a [Firka bővítményének](https://github.com/QwIT-Development/firka-extension)
-továbbfejlesztése, a KRÉTA-térkép Zan1456 [Folio extension](https://github.com/Zan1456/folio-extension)
+továbbfejlesztése, a KRÉTA-térkép [Zan1456](https://github.com/Zan1456) [Folio extension](https://github.com/Zan1456/folio-extension)
 nevű bővítményéből származik. Köszönöm!
 
 ## AI
