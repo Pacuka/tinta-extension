@@ -56,8 +56,7 @@
   --tinta-down: #A8231B;
   --tinta-down-bg: #FBE7E5;
   --tinta-blur: blur(18px) saturate(1.6);
-  --tinta-page-bg: radial-gradient(1200px 600px at 10% -10%, #D6DEFF 0%, transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, #E4D9FF 0%, transparent 55%), #EEF1F8;
+  --tinta-page-bg: #EEF1F8; /* egyszínű, mint a telefonos Üveg (nincsenek fényfoltok) */
   --tinta-scroll-thumb: #7A8193;
   --tinta-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(36, 64, 200, .06);
 }
@@ -77,8 +76,7 @@
   --tinta-down: #FF9C93;
   --tinta-down-bg: #3D201E;
   --tinta-blur: blur(18px) saturate(1.4);
-  --tinta-page-bg: radial-gradient(1200px 600px at 10% -10%, #1B2353 0%, transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, #2A1C4A 0%, transparent 55%), #0D0F15;
+  --tinta-page-bg: #0D0F15;
   --tinta-scroll-thumb: #6B7387;
   --tinta-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
 }
