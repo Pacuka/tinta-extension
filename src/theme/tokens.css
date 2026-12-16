@@ -45,7 +45,7 @@
   --tinta-accent: #2440C8;
   --tinta-on-accent: #FFFFFF;
   --tinta-bg: #EEF1F8;
-  --tinta-surface: rgba(255, 255, 255, 0.72);
+  --tinta-surface: rgba(255, 255, 255, 0.55);
   --tinta-container: #DCE2FF;
   --tinta-text: #15171C;
   --tinta-muted: #555B6A;
@@ -58,27 +58,27 @@
   --tinta-blur: blur(18px) saturate(1.6);
   /* Mint a telefonos Üveg (GlassBackdrop): a lapszín, felülről egy halvány témaszínű sáv,
      ami a képernyő közepére elfogy. Foltok nincsenek. */
-  --tinta-page-bg: linear-gradient(to bottom, rgba(36, 64, 200, 0.14) 0, rgba(36, 64, 200, 0) 55vh), #EEF1F8;
+  --tinta-page-bg: linear-gradient(to bottom, rgba(36, 64, 200, 0.26) 0, rgba(36, 64, 200, 0.06) 70vh, rgba(36, 64, 200, 0) 100vh), #EEF1F8;
   --tinta-scroll-thumb: #7A8193;
-  --tinta-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(36, 64, 200, .06);
+  --tinta-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(36, 64, 200, .10);
 }
 
 :root[data-tinta-theme="uveg"][data-tinta-mode="dark"] {
   --tinta-accent: #9DB0FF;
   --tinta-on-accent: #0D1A66;
   --tinta-bg: #0D0F15;
-  --tinta-surface: rgba(26, 29, 38, 0.72);
+  --tinta-surface: rgba(255, 255, 255, 0.055);
   --tinta-container: #25306A;
   --tinta-text: #ECEEF4;
   --tinta-muted: #A3A9B8;
-  --tinta-border: rgba(255, 255, 255, 0.08);
+  --tinta-border: rgba(255, 255, 255, 0.10);
   --tinta-chip-bg: rgba(157, 176, 255, 0.12);
   --tinta-up: #7FD69A;
   --tinta-up-bg: #1C3325;
   --tinta-down: #FF9C93;
   --tinta-down-bg: #3D201E;
   --tinta-blur: blur(18px) saturate(1.4);
-  --tinta-page-bg: linear-gradient(to bottom, rgba(157, 176, 255, 0.20) 0, rgba(157, 176, 255, 0) 55vh), #0D0F15;
+  --tinta-page-bg: linear-gradient(to bottom, rgba(110, 132, 255, 0.42) 0, rgba(110, 132, 255, 0.12) 70vh, rgba(110, 132, 255, 0) 100vh), #0D0F15;
   --tinta-scroll-thumb: #6B7387;
-  --tinta-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+  --tinta-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(255, 255, 255, .07), 0 8px 24px rgba(0, 0, 0, .25);
 }

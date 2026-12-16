@@ -1156,3 +1156,10 @@ html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.kretaLabelTooltipText,
   color: var(--tinta-text) !important;
   opacity: 1 !important;
 }
+
+/* Üveg: a lap háttere (felülről halványuló témaszín) minden Tinta-oldalon látsszon.
+   A :not(#tinta-x) csak az erősségért van: más szabályok (pl. a Kezdőlap Box-Container
+   szabálya) egyszínűre írták felül. */
+:root[data-tinta-theme="uveg"]:is([data-tinta-shell="on"], [data-tinta-frame]) body:not(#tinta-x) {
+  background: var(--tinta-page-bg) !important; background-attachment: fixed !important;
+}
