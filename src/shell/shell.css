@@ -773,7 +773,10 @@ html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-textbox, input.k-inp
 }
 html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap) :is(input, .k-input) { border: 0 !important; background: transparent !important; }
 html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-dropdown, html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-widget.k-header { background: transparent !important; border: 0 !important; }
-html[data-tinta-frame] :is(.main-wrapper, .k-window) :is(.k-select, .k-icon) { color: var(--tinta-muted) !important; background: transparent !important; }
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-select { color: var(--tinta-muted) !important; background-color: transparent !important; border: 0 !important; }
+/* A régi KRÉTA-ikonok (pl. a legördülő nyila) háttérképek: a kép marad, sötétben kifordítva. */
+html[data-tinta-frame] :is(.main-wrapper, .k-window) .k-icon { color: var(--tinta-muted) !important; background-color: transparent !important; }
+html[data-tinta-frame][data-tinta-mode="dark"] :is(.main-wrapper, .k-window) .k-select .k-icon { filter: invert(1) brightness(1.4); }
 html[data-tinta-frame] .k-animation-container .k-list-container, html[data-tinta-frame] .k-popup.k-list-container {
   background: var(--tinta-surface) !important; color: var(--tinta-text) !important; border: 0 !important; border-radius: 14px !important; box-shadow: var(--tinta-shadow), 0 10px 30px rgba(0,0,0,.18) !important;
 }
@@ -1130,4 +1133,31 @@ html[data-tinta-frame] .main-wrapper .sideSearchPanel ~ * .k-grid, html[data-tin
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
   text-indent: -9999px; overflow: hidden;
+}
+
+/* A KRÉTA saját súgóbuborékai (pl. az „ⓘ” ikon mellett): sötét módban világos dobozban
+   világos szöveg lett belőlük. A téma színeit kapják, teljesen átlátszatlanul. */
+html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.popover, .k-tooltip:not(.k-tooltip-validation), .qtip) {
+  background: var(--tinta-surface) !important;
+  color: var(--tinta-text) !important;
+  border: 1px solid var(--tinta-border) !important;
+  box-shadow: var(--tinta-shadow) !important;
+  opacity: 1 !important;
+}
+html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.popover, .k-tooltip:not(.k-tooltip-validation), .qtip) * {
+  color: var(--tinta-text) !important;
+  background: transparent !important;
+}
+html:is([data-tinta-frame], [data-tinta-shell="on"]) .popover > .arrow::after,
+html:is([data-tinta-frame], [data-tinta-shell="on"]) .popover .popover-arrow::after { border-top-color: var(--tinta-surface) !important; }
+/* A KRÉTA címkék melletti „ⓘ” súgója (kretaLabelTooltipText, élő oldalról 2026-12-16). */
+html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.kretaLabelTooltipText, :has(> .kretaLabelTooltipText)) {
+  background: var(--tinta-surface) !important;
+  color: var(--tinta-text) !important;
+  opacity: 1 !important;
+}
+html:is([data-tinta-frame], [data-tinta-shell="on"]) :has(> .kretaLabelTooltipText) {
+  border: 1px solid var(--tinta-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--tinta-shadow) !important;
 }
