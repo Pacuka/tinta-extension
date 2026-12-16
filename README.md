@@ -1,6 +1,6 @@
 # Tinta böngészőbővítmény
 
-A [Tinta](https://tinta.pacuka.hu) a KRÉTA weboldalán, Chrome-ban és Firefoxban, telefonos Firefoxban is.
+A [Tinta](https://tintaapp.hu) a KRÉTA weboldalán, Chrome-ban és Firefoxban, telefonos Firefoxban is.
 
 > Nem hivatalos bővítmény, nem áll kapcsolatban az e-KRÉTA fejlesztőjével és üzemeltetőjével
 > (Educational Development Informatikai Zrt.). Az „e-KRÉTA” név a tulajdonosáé. Mindenki a saját
@@ -8,8 +8,8 @@ A [Tinta](https://tinta.pacuka.hu) a KRÉTA weboldalán, Chrome-ban és Firefoxb
 
 ## Mit tud?
 
-A KRÉTA weboldala helyett a Tinta felülete jelenik meg, ugyanúgy, mint az appban: Kobalt, Üveg
-vagy Sima téma, világos vagy sötét módban.
+A KRÉTA weboldala helyett a Tinta felülete jelenik meg, ugyanúgy, mint az appban: Kobalt vagy Üveg
+téma, világos vagy sötét módban.
 
 - **Kezdőlap:** a következő órád, a mai órarended, az átlagod, a legutóbbi jegyeid és a faliújság.
 - **Jegyek:** átlag grafikonnal és jegyeloszlással. Tantárgyanként látod a **jegyhatást** (mennyit
@@ -30,7 +30,7 @@ Törlés és küldés előtt rákérdez. Minden más oldalon csak olvas. Részle
 
 ## Telepítés
 
-Boltban még nincs, a legújabb verziót a [Releases](https://github.com/Pacuka/tinta-extension/releases/latest)
+A Chrome Web Store-ba és a Firefox kiegészítők oldalára már beküldtük, ellenőrzésre vár. Addig a legújabb verziót a [Releases](https://github.com/Pacuka/tinta-extension/releases/latest)
 oldalon találod.
 
 **Chrome, Edge, Brave:**
