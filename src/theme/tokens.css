@@ -56,7 +56,9 @@
   --tinta-down: #A8231B;
   --tinta-down-bg: #FBE7E5;
   --tinta-blur: blur(18px) saturate(1.6);
-  --tinta-page-bg: #EEF1F8; /* egyszínű, mint a telefonos Üveg (nincsenek fényfoltok) */
+  /* Mint a telefonos Üveg (GlassBackdrop): a lapszín, felülről egy halvány témaszínű sáv,
+     ami a képernyő közepére elfogy. Foltok nincsenek. */
+  --tinta-page-bg: linear-gradient(to bottom, rgba(36, 64, 200, 0.14) 0, rgba(36, 64, 200, 0) 55vh), #EEF1F8;
   --tinta-scroll-thumb: #7A8193;
   --tinta-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(36, 64, 200, .06);
 }
@@ -76,7 +78,7 @@
   --tinta-down: #FF9C93;
   --tinta-down-bg: #3D201E;
   --tinta-blur: blur(18px) saturate(1.4);
-  --tinta-page-bg: #0D0F15;
+  --tinta-page-bg: linear-gradient(to bottom, rgba(157, 176, 255, 0.20) 0, rgba(157, 176, 255, 0) 55vh), #0D0F15;
   --tinta-scroll-thumb: #6B7387;
   --tinta-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
 }
