@@ -85,6 +85,14 @@
     });
     api.storage.onChanged.addListener((changes, area) => {
       if (area !== 'local') return;
+      // Felületváltás (Tinta <-> Eredeti KRÉTA): a megnyitott lap azonnal újratölt,
+      // és az ezen a lapon korábban kért "eredeti" nézet is megszűnik.
+      const off = (c) => c && (c.oldValue === 'off') !== (c.newValue === 'off');
+      if (changes.ui || off(changes.theme)) {
+        try { sessionStorage.removeItem('tinta-eredeti'); } catch (_) {}
+        location.reload();
+        return;
+      }
       for (const k of Object.keys(DEFAULTS)) if (changes[k]) current[k] = changes[k].newValue;
       apply();
     });

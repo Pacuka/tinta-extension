@@ -18,7 +18,19 @@
   const load = () => new Promise((res) => {
     try { api.storage.local.get(DEFAULTS, res); } catch (_) { res(DEFAULTS); }
   });
-  load().then((v) => { current = { ...DEFAULTS, ...v }; paint(current); });
+  load().then((v) => {
+    current = { ...DEFAULTS, ...v };
+    // Régi választások: a "Sima" a Tinta-felületen ugyanaz volt, mint a Kobalt,
+    // a "Kikapcsolva" pedig ugyanaz, mint az Eredeti KRÉTA.
+    const fix = {};
+    if (current.theme === 'sima') fix.theme = 'kobalt';
+    if (current.theme === 'off') { fix.theme = 'kobalt'; fix.ui = 'kreta'; }
+    if (Object.keys(fix).length) {
+      Object.assign(current, fix);
+      try { api.storage.local.set(fix); } catch (_) {}
+    }
+    paint(current);
+  });
 
   document.addEventListener('change', (e) => {
     const { name, value } = e.target;
