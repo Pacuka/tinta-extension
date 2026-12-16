@@ -1173,3 +1173,19 @@ html:is([data-tinta-frame], [data-tinta-shell="on"]) :is(.kretaLabelTooltipText,
   .tinta-week .tinta-slot > .tinta-lesson-wrap > .tinta-lesson:not([open]) > .tinta-lesson-sum { height: 100%; align-items: start; align-content: start; }
   .tinta-week .tinta-lesson-main { align-content: start; align-self: start; }
 }
+
+/* Üveg: a lebegő elemek (súgó, legördülő lista, felugró ablak, óra részletei) nem lehetnek
+   átlátszók, mert alattuk szöveg van: tömör, enyhén áttetsző „matt üveg”, elmosott háttérrel. */
+:root[data-tinta-theme="uveg"][data-tinta-mode="dark"] { --tinta-popup: rgba(24, 28, 44, 0.94); }
+:root[data-tinta-theme="uveg"][data-tinta-mode="light"] { --tinta-popup: rgba(255, 255, 255, 0.94); }
+:root[data-tinta-theme="uveg"]:is([data-tinta-frame], [data-tinta-shell="on"]) :is(
+  .kretaLabelTooltipText, .popover, .k-tooltip:not(.k-tooltip-validation), .qtip,
+  .k-animation-container .k-list-container, .k-popup.k-list-container, .k-window, .modal-content) {
+  background: var(--tinta-popup) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+}
+:root[data-tinta-theme="uveg"] .tinta-dialog {
+  background: var(--tinta-popup);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 20px 60px rgba(0, 0, 0, .35);
+}
