@@ -45,3 +45,27 @@ test('firstName: zárójeles kiegészítés nélkül (szülői fiók)', () => {
   assert.equal(firstName('Nagy Péter)'), 'Péter');
   assert.equal(firstName('Kiss Anna'), 'Anna');
 });
+
+const { splitMenu } = require('../src/shell/util.js');
+const NOTES = { label: 'Feljegyzések', href: '/TanuloErtekeles/InformaciokFeljegyzesek' };
+const TESTS = { label: 'Bejelentett számonkérések', href: '/Tanulo/TanuloBejelentettSzamonkeresek' };
+const rare = (n) => Array.from({ length: n }, (_, i) => ({ label: `Ritka ${i}`, href: `/Ritka/${i}` }));
+
+test('splitMenu: a gyakori oldalak kint vannak, a ritkák a Többben', () => {
+  const m = splitMenu([...rare(4), NOTES, TESTS]);
+  assert.deepEqual(m.main.map((x) => x.label), ['Számonkérések', 'Feljegyzések']);
+  assert.deepEqual(m.main.map((x) => x.icon), ['exam', 'note']);
+  assert.equal(m.more.length, 4);
+});
+
+test('splitMenu: pár ritka oldalért nincs külön Több menü', () => {
+  const m = splitMenu([NOTES, ...rare(3)]);
+  assert.equal(m.more.length, 0);
+  assert.deepEqual(m.main.map((x) => x.label), ['Feljegyzések', 'Ritka 0', 'Ritka 1', 'Ritka 2']);
+  assert.ok(m.main.every((x) => x.icon));
+});
+
+test('splitMenu: a cím kis- és nagybetűje nem számít, üres menü sem baj', () => {
+  assert.equal(splitMenu([...rare(4), { label: 'X', href: '/tanuloertekeles/informaciokfeljegyzesek' }]).main.length, 1);
+  assert.deepEqual(splitMenu([]), { main: [], more: [] });
+});

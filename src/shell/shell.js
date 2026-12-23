@@ -45,6 +45,17 @@
     };
   }
 
+  /** A böngészőfülön is a Tinta ikonja legyen (data: cím, mert az e-Ügyintézés mást nem enged). */
+  const FAVICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAIWUExURSRAyCRAyCRAyCRAyCRAyCRAyCRAyCRAyCRAyCRAyCRAyCRAyCM/yDtUzTVPzCI+yGp92Nfc8sXM7lRq0y9KyyI+xyE+x0Nbz9jd8vr6+vj5+eTo9cvS75ak4zpTzSE9xyNAyCZByGh72HqL3CpGyiA8x4qZ4Pb3+ff4+fn5+vj5+sDI7E9m0i1IykBYznGD2qOu5oiX3y5JyjBKy8rR7+rt9mN310Rcz1dt1NTZ8fX2+eHl9MfO7tzg8/T1+fr7+vP0+Gd62CVByGR4183T7+bp9ens9uzu94GR3pOh4u/x9yA9xyI/yNne8vn6+vHy+KKt5SZCyXKE2ujr9unr9lNp07K86fT1+MzS711x1TJMy05l0uLm9MjP7tPZ8b3F7DdQzDNNzIyb4Gl82I6d4SlEyYaV35Kg4nmK3CZCyPHz+ImY31Jo09Xa8fj4+Uxi0Ude0L7G7CxHyh87x36O3ePm9EZd0EVd0NPY8dbb8kRc0La/6uDk9H+P3bvE626A2YuZ4Iya4OTn9YOT3nuM3MbN7qCs5WZ5152p5N/j9Nvf836P3Uhg0DlSzZqn4+Dj9PDy+NLY8YCQ3R88x0Jaz11y1SdCybW+6lhu1E9l0jFLy5Si4svR76m056ey5+3v96Sw5ipFyVpv1Y2c4T9Yzpil49DW8IKS3v//+9HX8Ftw1Y2b4DZQzDROzHOF2rfB6m+B2ShDyfdq/WMAAAALdFJOUwANX7vt/mAorPfKA+Te6wAAAAd0SU1FB+oLHAkZOzPOMMEAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMTAtMjZUMTQ6NTc6NTUrMDA6MDBIQuMPAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTEwLTI2VDE0OjU3OjU1KzAwOjAwOR9bswAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0xMS0yOFQwOToyNTo1OSswMDowMKknIl0AAAIbSURBVDjLY2BgYGBkYmZh5UYDrCzMbIwMYMDOwcmNFXBysIPlubhxAi6gCkYObjyAg5GBCdl8Hh50W5gYmJH5vHz8aEqYGViQ9AsICgmLcKMoYWGA+E9UjJubX1xCUkpaRlZOnodfXgFqGysDmFJUUlYRU1WTUlfX0NTS1tHV0zcwNIKoACvgMTYxNTO3sAQqACqxsraxtbN3cJRHKOB2cnZxlXZTB8u7e3h6aQJpZW8kBT5yvn4aGkBpLU3/gECnoGANjZBQMSQFPEZhWiDt4RGekVE88tExGpqxIkhuAPkgDugAzfgEUaAXzGM11LVcEn2QFXDLJwGN0FRTBfrOO9kKaJhDSioPsgLVNKAJ4QK66RmZ3kFgx2ZlByIp8MnJzVPXcMsvcC8sKi7JA6mQKi3jhyvgL68A2iBVKeeRVMXPWw12sGaNOEKBfC1IzK+uviFVvDEO5AQN9abmTIQV8i1+fhrqea1t7R2deSC1Gl3dPYHI4dDbZ9NvpTFhoqsm2H519UmTRbmRvcnDbTQlzVQjTwMirT5hqqoYSkABlYhOm+4HCmxJUJR5zRCZOQslHEBpYrYkMCrnzLXM05J0zZk3f8FCsAJEhhBb1GQfvJiPe8lSy2XLeStXrEzkASUYpCTntGr1Kicebn6nNWu5ndat3+AETnLIiVZUXgyeuHk28kASLROObAVP9gQzDsGsRzjz4s7+TKDsDwDBun7mAD/YnAAAAABJRU5ErkJggg==';
+  function setFavicon() {
+    for (const old of document.querySelectorAll('link[rel~="icon"]')) old.remove();
+    const l = document.createElement('link');
+    l.rel = 'icon';
+    l.type = 'image/png';
+    l.href = FAVICON;
+    document.head.append(l);
+  }
+
   function backToTintaPill() {
     if (document.getElementById('tinta-back')) return;
     const b = T.el('button', 'tinta-back', 'Tinta-felület');
@@ -73,22 +84,45 @@
       const a = T.el('a', 'tinta-nav-item' + (n.id === active ? ' is-active' : ''));
       a.href = n.id === 'messages' ? 'https://eugyintezes.e-kreta.hu/uzenetek' : base + n.href;
       if (n.id === active) a.setAttribute('aria-current', 'page');
+      a.setAttribute('aria-label', n.label); // telefonon csak az ikon látszik
+      a.title = n.label;
       a.append(T.icon(n.icon), T.el('span', '', n.label));
       li.append(a);
       list.append(li);
     }
-    if (header.extra.length) {
-      const li = T.el('li');
+    const { main, more } = T.splitMenu(header.extra);
+    const isHere = (href) => location.pathname.toLowerCase().startsWith(href.toLowerCase());
+    const link = (x, cls) => {
+      const a = T.el('a', cls);
+      a.href = base + x.href;
+      if (isHere(x.href)) { a.setAttribute('aria-current', 'page'); a.classList.add('is-active'); }
+      return a;
+    };
+    for (const x of main) {
+      const li = T.el('li', 'tinta-wide-only');
+      const a = link(x, 'tinta-nav-item');
+      a.append(T.icon(x.icon), T.el('span', '', x.label));
+      li.append(a);
+      list.append(li);
+    }
+    // Keskeny ablakban a menü csak ikonsor: ott a kint lévő oldalak is a "Több" alatt vannak.
+    if (main.length + more.length) {
+      const li = T.el('li', more.length ? '' : 'tinta-narrow-only');
       const det = T.el('details', 'tinta-more');
       const sum = T.el('summary', 'tinta-nav-item');
+      sum.setAttribute('aria-label', 'Több');
       sum.append(T.icon('more'), T.el('span', '', 'Több'));
       det.append(sum);
       const sub = T.el('ul', 'tinta-more-list');
-      for (const x of header.extra) {
-        const a = T.el('a', '', x.label);
-        a.href = base + x.href;
-        if (location.pathname.toLowerCase().startsWith(x.href.toLowerCase())) { a.setAttribute('aria-current', 'page'); det.open = true; }
-        const sli = T.el('li');
+      for (const x of [...main, ...more]) {
+        const a = link(x, '');
+        a.textContent = x.label;
+        if (isHere(x.href)) {
+          sum.classList.add(more.includes(x) ? 'is-active' : 'is-active-narrow');
+          // Telefonon a lista a tartalom fölé nyílna, ezért ott csukva marad.
+          if (more.includes(x) && matchMedia('(min-width: 901px)').matches) det.open = true;
+        }
+        const sli = T.el('li', main.includes(x) ? 'tinta-narrow-only' : '');
         sli.append(a);
         sub.append(sli);
       }
@@ -129,6 +163,7 @@
     if (h.logout && !foot.querySelector('.tinta-logout')) {
       const out = T.el('button', 'tinta-nav-item tinta-small tinta-logout', 'Kijelentkezés');
       out.type = 'button';
+      out.setAttribute('aria-label', 'Kijelentkezés');
       out.prepend(T.icon('logout'));
       out.addEventListener('click', () => {
         const a = document.querySelector('a[onclick*="LogOut"]');
@@ -220,6 +255,7 @@
       if (!ok) return false;
       document.body.append(app);
       mobileViewport();
+      setFavicon();
       document.documentElement.setAttribute('data-tinta-shell', 'on');
       releasePending();
       window.scrollTo(0, 0);
@@ -253,6 +289,7 @@
       app.append(buildSidebar('more', header));
       document.body.append(app);
       mobileViewport();
+      setFavicon();
       root.setAttribute('data-tinta-frame', 'on');
       watchOriginal(() => fillHeader(app, 'keret'));
       return true;

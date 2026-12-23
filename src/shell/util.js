@@ -41,7 +41,30 @@
 
   const gradeColorClass = (v) => (/^[1-5]$/.test(String(v)) ? 'g' + v : 'gx');
 
-  const api = { greeting, firstName, longDate, shortDate, gradeColorClass, isoWeek };
+  // A diákok által gyakran használt oldalak: ezek a főmenüben vannak, ebben a sorrendben.
+  const OFTEN = [
+    { href: '/Tanulo/TanuloBejelentettSzamonkeresek', label: 'Számonkérések', icon: 'exam' },
+    { href: '/TanuloErtekeles/InformaciokFeljegyzesek', label: 'Feljegyzések', icon: 'note' },
+    { href: '/Orarend/InformaciokTanorak', label: 'Tanórák', icon: 'clock' },
+    { href: '/Hianyzas/InformaciokIgazolasok', label: 'Igazolások', icon: 'check' },
+    { href: '/Feljegyzes/TanuloKozossegiSzolgalatai', label: 'Közösségi szolgálat', icon: 'heart' },
+  ];
+  const MAX_LOOSE = 3; // ennyi ritka oldalért még nem kell külön "Több" menü
+
+  /** A KRÉTA többi oldala: ami kint van a főmenüben, és ami a "Több" alá kerül. */
+  function splitMenu(extra) {
+    const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+    const main = OFTEN.flatMap((o) => {
+      const x = extra.find((e) => same(e.href, o.href));
+      return x ? [{ label: o.label, href: x.href, icon: o.icon }] : [];
+    });
+    const rest = extra.filter((e) => !OFTEN.some((o) => same(o.href, e.href)));
+    if (rest.length > MAX_LOOSE) return { main, more: rest };
+    const iconOf = (e) => (/\/Profil/i.test(e.href) ? 'user' : 'page');
+    return { main: [...main, ...rest.map((e) => ({ ...e, icon: iconOf(e) }))], more: [] };
+  }
+
+  const api = { splitMenu, greeting, firstName, longDate, shortDate, gradeColorClass, isoWeek };
   if (typeof module !== 'undefined') module.exports = api;
   else Object.assign(globalThis.TintaExt, api);
 })();

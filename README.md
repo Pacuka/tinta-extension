@@ -30,25 +30,11 @@ Törlés és küldés előtt rákérdez. Minden más oldalon csak olvas. Részle
 
 ## Telepítés
 
-A Chrome Web Store-ba és a Firefox kiegészítők oldalára már beküldtük, ellenőrzésre vár. Addig a legújabb verziót a [Releases](https://github.com/Pacuka/tinta-extension/releases/latest)
-oldalon találod.
+- **Chrome, Edge, Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/tinta/ccaffmbmfnidmnpdfnnalgifndfdbfcf)
+- **Firefox, telefonon is:** [Firefox kiegészítők](https://addons.mozilla.org/hu/firefox/addon/29715de157d04553b2c0/)
 
-**Chrome, Edge, Brave:**
-1. Töltsd le és csomagold ki a ZIP-et.
-2. Nyisd meg a `chrome://extensions` oldalt, és jobb felül kapcsold be a **Fejlesztői módot**.
-3. Kattints a **Kicsomagolt bővítmény betöltése** gombra, és válaszd ki a kicsomagolt mappát.
-
-Itt nincs automatikus frissítés: új verziónál cseréld le a mappát, aztán a `chrome://extensions`
-oldalon nyomd meg a frissítés gombot.
-
-**Firefox:** kattints a kiadásnál lévő `.xpi` fájlra, és a Firefox telepíti. A frissítéseket
-utána magától letölti.
-
-**Firefox Androidon:** a linkre koppintva a telefonos Firefox nem telepíti, ezért:
-1. Töltsd le a `.xpi` fájlt a telefonra.
-2. Firefoxban: *Beállítások → Firefox névjegye*, és koppints ötször a Firefox logójára.
-3. Lépj vissza a Beállításokba: megjelent egy új menüpont, *Kiegészítő telepítése fájlból*
-   (angolul *Install extension from file*). Válaszd ki a letöltött `.xpi`-t.
+A boltból telepített bővítmény magától frissül. A korábbi csomagok a
+[Releases](https://github.com/Pacuka/tinta-extension/releases) oldalon vannak.
 
 ## Adatvédelem
 
